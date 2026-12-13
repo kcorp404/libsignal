@@ -10,9 +10,19 @@ Received is an experimental browser messenger with an independent backend. It ru
 
 1. Choose a username beginning with a letter. Names are case-insensitive and may contain 3–24 letters, digits or underscores.
 2. Save all 16 words in order in a password manager or on paper. Anyone with your words and username can sign in. No reset or alternate recovery is available.
-3. Select **New chat** and enter another Received username. Use the shield to compare fingerprints through a separate trusted channel before sharing anything private.
+3. Select **New chat** and enter another Received username. Open Chat settings → Compare fingerprints to compare fingerprints through a separate trusted channel before sharing anything private.
 
-Signing in on another device replaces the previous session. Refreshing the page clears access. The server expires sessions after 12 hours. Only visible tabs poll for messages.
+Signing in on another device replaces the previous session. Refreshing the page clears access. The server expires sessions after 12 hours. Keep the app open for incoming calls. Browsers may suspend background tabs.
+
+## Desktop renderer and calling
+
+The [renderer port](desktop/README.md) uses React components, Sass and symbols from Signal Desktop. The registration page accepts a username and a random key. An [independent local experiment](local/README.md) can request a linked device on the actual Signal network through signal-cli. Do not expose the local bridge to the internet.
+
+- Choose New chat for an exact username, Note to Self or a fixed group with up to seven other people. Group delivery encrypts each envelope separately through libsignal and commits the deliveries together. Group membership is visible to participants and inferable from traffic. It does not implement Signal private groups.
+- Use the phone or camera icon for calls of up to four participants. The browser handles media through WebRTC. Secret SDP and ICE data travel as encrypted chat envelopes. Each pair negotiates separately. Use Settings → Always relay calls to hide your IP from peers. Voice, camera, screen sharing, mute, minimize, decline and hang up require a compatible browser. A screen share replaces your outgoing video track. A browser may block ringing or autoplay.
+- Use the plus button for attachments up to 8 MiB, the microphone for voice messages up to two minutes and the chart icon for a poll. Files get individual AES-GCM keys sent inside the message. The hosted bucket is private and schedules deletion after seven days. A downloaded copy is outside that retention policy. Local test files live in memory.
+- Use the message menu for replies, reactions, edits, forwarding and deletion. Deletion for everyone is a request to participating clients and cannot revoke saved copies. Text stories expire from the interface after 24 hours. Timed messages and story expiration depend on clients processing updates.
+- Missing features include linked-device synchronization for Received, full group administration, call links, a scalable conference server, background calls with the tab closed, story media, sticker packs, history import and full native OS integration. It is a partial port and does not provide Signal feature parity.
 
 ## Run locally
 
@@ -24,7 +34,7 @@ npm test
 npm start
 ```
 
-Visit http://127.0.0.1:8787 in a modern browser. Local data goes to received.sqlite. The tests use separate in-memory databases unless RECEIVED_TEST_URL is set for the API test. The UI test uses the built client with a simulated DOM.
+Visit http://127.0.0.1:8787 in a modern browser. Local data goes to received.sqlite. The tests use in-memory databases by default. The browser suite runs separate Chrome contexts with synthetic audio and video and requires Chrome installed. Set RECEIVED_TEST_URL only to test a deployment you operate. This creates temporary test accounts and a small encrypted file on that deployment. Set TURN_HOST and TURN_KEY together to test relay-only calls against your own TURN server.
 
 ## Rebuild
 
@@ -43,13 +53,14 @@ npm test
 
 The Dockerfile runs the Node server on Cloud Run with a dedicated runtime service account granted roles/datastore.user. K_SERVICE selects the native Firestore default database. An explicit RECEIVED_FIRESTORE environment flag selects the same backend for development with application default credentials. In local mode the server binds only to loopback. Keep the public service behind HTTPS. The included .gcloudignore limits uploads to the runtime and public assets. Keep browser source, bridge source and this fork available to users under the AGPL.
 
+Set MEDIA_BUCKET to a private bucket with object access for the runtime identity and a seven-day deletion rule. TURN_HOST names an authenticated coturn relay. Mount TURN_KEY from Secret Manager. The relay provisioning script expects a dedicated Debian VM with an external address, a service identity with secret access to turn-key, TCP/UDP port 3478 and UDP ports 49160–49260. The runtime issues time-limited credentials to signed-in users. Unconfigured local builds use STUN only. A relay consumes compute and network credits separately from the application.
+
 ## Design and limitations
 
 - The browser samples 16 independent words uniformly from the 2,048-word English BIP39 list using the browser CSPRNG. This gives 176 random bits. The phrase is not a wallet mnemonic. HKDF-SHA-256 with the username and distinct labels derives an Ed25519 authentication seed and an AES-256-GCM vault key.
 - Login signs a rotating challenge, username and hash of a fresh session token. The server stores a public verification key and token hash. The client does not persist the words or send them to the server. Copying the phrase exposes it to the system clipboard. JavaScript cannot guarantee memory erasure.
 - The Rust bridge initializes libsignal sessions with signed EC and reusable Kyber prekeys. This prototype lacks a one-time prekey pool, automatic prekey rotation, persistent Kyber replay tracking and linked-device management. First contact trusts the directory. Check the account fingerprints independently. A changed key is rejected until the chat is removed.
 - The browser encrypts the account keys, protocol state and recent history together with a random nonce and authenticated username and version. Delivery and state updates use transactions. The backup allows restoration and weakens protection against later theft of the account key. The server could roll back an entire account snapshot or serve a malicious client. This software has not had an independent security audit.
-- The service sees usernames, public bundles, traffic metadata and the delivery queue. It can infer contact relationships. No sealed sender, contact discovery, group chats, media, or calls are implemented. Rate limits are instance-local. The application is intended for small-scale testing.
-- Each account holds up to 24 chats and 100 messages per chat. Older history is trimmed to fit a 600,000-character encrypted vault. The queue holds up to 64 envelopes or roughly 290 KB. At the chat limit, messages from new users are discarded with a warning. Removing a chat clears that user's copy and trust state. It does not erase the other person's copy.
+- The service sees usernames, public bundles, traffic metadata and the delivery queue. It can infer contact relationships. No sealed sender or address book discovery is implemented. Rate limits are instance-local. The application is intended for small-scale testing.
+- History holds at most 100 messages per chat. Additional incoming identities are dropped once the vault has 32 chat entries. Older history is trimmed to fit a 600,000-character encrypted vault. The queue holds up to 64 envelopes or roughly 290 KB. Removing a chat clears that user's copy and trust state. It does not erase the other person's copy.
 - The app uses an original red mark. See the [bundled licenses](public/credits.txt) and [libsignal license](../LICENSE).
-

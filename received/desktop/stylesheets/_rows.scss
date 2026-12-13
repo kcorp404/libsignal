@@ -1,0 +1,648 @@
+// Copyright Signal Messenger, LLC
+// SPDX-License-Identifier: AGPL-3.0-only
+// Extracted from Signal Desktop for Received.
+@use 'mixins';
+@use 'variables';
+.module-conversation-list {
+  $normal-row-height: 72px;
+
+  scrollbar-gutter: stable;
+  padding-inline-start: 11px;
+  padding-inline-end: calc(11px - var(--axo-scrollbar-gutter-thin-vertical));
+
+  @include mixins.scrollbar-on-hover;
+
+  // list tiles in choose-group-members and compose extend to the edge
+  .module-left-pane--mode-choose-group-members &,
+  .module-left-pane--mode-compose & {
+    padding-inline: 0;
+  }
+
+  &--has-dialog-padding {
+    padding-block-start: 8px;
+  }
+
+  &__item {
+    &--archive-button {
+      @include mixins.button-reset;
+
+      & {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        border-radius: 10px;
+        height: $normal-row-height;
+        line-height: $normal-row-height;
+        text-align: center;
+        width: 100%;
+        padding-inline: 18px;
+        display: flex;
+
+        @include mixins.light-theme {
+          color: variables.$color-gray-60;
+
+          &:hover,
+          &:focus {
+            background-color: variables.$color-gray-05;
+          }
+        }
+        @include mixins.dark-theme {
+          color: variables.$color-gray-25;
+          &:hover,
+          &:focus {
+            background-color: variables.$color-gray-75;
+          }
+        }
+      }
+
+      &:focus-visible {
+        @include mixins.axo-focus-ring;
+      }
+
+      &__icon {
+        &::before {
+          display: block;
+          content: '';
+          width: 24px;
+          height: 24px;
+
+          @include mixins.light-theme {
+            @include mixins.color-svg(
+              '../images/icons/v3/archive/archive.svg',
+              variables.$color-gray-60
+            );
+          }
+          @include mixins.dark-theme {
+            @include mixins.color-svg(
+              '../images/icons/v3/archive/archive.svg',
+              variables.$color-gray-25
+            );
+          }
+        }
+      }
+
+      &__text {
+        @include mixins.font-body-1-bold;
+        margin-inline: 8px;
+      }
+
+      &__archived-count {
+        @include mixins.font-body-2-bold;
+
+        padding: 6px;
+        padding-top: 1px;
+        padding-bottom: 1px;
+        border-radius: 10px;
+        white-space: pre;
+
+        @include mixins.light-theme {
+          color: variables.$color-gray-60;
+          background-color: variables.$color-gray-05;
+        }
+        @include mixins.dark-theme {
+          color: variables.$color-gray-25;
+          background-color: variables.$color-gray-75;
+        }
+      }
+
+      .module-conversation-list--width-narrow & {
+        &__icon {
+          display: block;
+          width: 48px;
+          height: 48px;
+          padding: 12px;
+        }
+
+        &__text,
+        &__archived-count {
+          display: none;
+        }
+      }
+    }
+
+    &--contact-or-conversation {
+      $unread-indicator: '#{&}__unread-indicator';
+
+      @include mixins.button-reset;
+
+      & {
+        align-items: center;
+        border-radius: 10px;
+        cursor: inherit;
+        display: flex;
+        flex-direction: row;
+        height: $normal-row-height;
+        margin-block: 2px;
+        margin-inline: 0;
+        padding-block: 8px;
+        padding-inline: 14px;
+        width: 100%;
+
+        --conversation-item-bg: transparent;
+        background: var(--conversation-item-bg);
+      }
+
+      #{$unread-indicator} {
+        $size: 18px;
+        height: $size;
+        min-width: $size;
+        border-radius: 10px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: var(--axo-color-fill-accent);
+
+        .module-conversation-list--width-narrow & {
+          display: none;
+        }
+
+        &--unread-messages,
+        &--marked-unread {
+          @include mixins.font-caption-bold;
+          text-align: center;
+          word-break: normal;
+          padding-inline: 4px;
+          line-height: 100%;
+          color: var(--axo-color-label-primary-oncolor);
+          font-weight: 500;
+        }
+        &--unread-mentions__icon {
+          @include mixins.color-svg(
+            '../images/icons/v3/at/at.svg',
+            var(--axo-color-label-primary-oncolor)
+          );
+          & {
+            width: 12px;
+            height: 12px;
+          }
+        }
+      }
+
+      &--is-button {
+        cursor: pointer;
+
+        &:disabled {
+          cursor: inherit;
+        }
+
+        &:focus-visible {
+          outline: none;
+        }
+      }
+
+      &--is-checkbox {
+        cursor: pointer;
+      }
+
+      &--is-checkbox:is(&--disabled) {
+        cursor: not-allowed;
+      }
+
+      &:hover:not(:disabled, &--disabled, &--is-selected),
+      &[data-axo-contextmenu-state='open'] {
+        --conversation-item-bg: var(--axo-color-fill-primary);
+      }
+
+      &:focus-visible:not(:disabled, &--disabled) {
+        @include mixins.axo-focus-ring-inset;
+      }
+
+      &--is-selected {
+        --conversation-item-bg: var(--axo-color-fill-primary-pressed);
+      }
+
+      &__avatar-container {
+        position: relative;
+
+        #{$unread-indicator} {
+          $size: 18px;
+
+          @include mixins.rounded-corners;
+          height: $size;
+          margin: 0;
+          min-width: $size;
+          position: absolute;
+          top: -1px;
+          display: none;
+
+          .module-conversation-list--width-narrow & {
+            display: flex;
+          }
+
+          box-shadow:
+            0 0 0 3px var(--conversation-item-bg),
+            0 0 0 3px var(--axo-color-surface-secondary);
+
+          &--unread-messages,
+          &--marked-unread {
+            inset-inline-end: -5px;
+          }
+          &--unread-mentions {
+            inset-inline-start: -5px;
+          }
+        }
+      }
+
+      &__content {
+        flex-grow: 1;
+        margin-inline-start: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: hidden;
+
+        &--disabled {
+          opacity: 0.5;
+        }
+
+        &__header {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+
+          .module-conversation-list--width-narrow & {
+            display: none;
+          }
+
+          &__name {
+            align-items: center;
+            display: flex;
+            flex-grow: 1;
+            flex-shrink: 1;
+
+            @include mixins.font-body-1-bold;
+
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+            @include mixins.light-theme {
+              color: variables.$color-gray-90;
+            }
+            @include mixins.dark-theme {
+              color: variables.$color-gray-05;
+            }
+
+            &__contact-name {
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            &__mute-icon {
+              $size: 14px;
+
+              height: $size;
+              margin-inline-start: 8px;
+              min-width: $size;
+              width: $size;
+
+              @include mixins.light-theme {
+                @include mixins.color-svg(
+                  '../images/icons/v3/bell/bell-slash-bold.svg',
+                  variables.$color-gray-45
+                );
+              }
+
+              @include mixins.dark-theme {
+                @include mixins.color-svg(
+                  '../images/icons/v3/bell/bell-slash-bold.svg',
+                  variables.$color-gray-25
+                );
+              }
+            }
+          }
+
+          &__date {
+            @include mixins.font-caption;
+            display: inline-block;
+            flex-shrink: 0;
+            margin-inline-start: 6px;
+
+            @include mixins.light-theme {
+              color: variables.$color-gray-60;
+            }
+            @include mixins.dark-theme {
+              color: variables.$color-gray-25;
+            }
+          }
+        }
+
+        &__message {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-end;
+
+          .module-conversation-list--width-narrow & {
+            align-items: center;
+            justify-content: flex-start;
+          }
+
+          &__text {
+            .module-conversation-list__item--contact-or-conversation--is-checkbox
+              & {
+              /* restrict the growth so it doesn't encroach on the checkbox */
+              -webkit-line-clamp: 1;
+            }
+          }
+
+          &__text {
+            flex-grow: 1;
+            flex-shrink: 1;
+
+            @include mixins.font-body-2;
+
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            display: -webkit-box;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: start;
+            white-space-collapse: preserve;
+
+            @include mixins.light-theme {
+              color: variables.$color-gray-60;
+            }
+            @include mixins.dark-theme {
+              color: variables.$color-gray-25;
+            }
+
+            .module-conversation-list--width-narrow & {
+              display: none;
+            }
+
+            &--always-full-size {
+              height: 36px; // two lines
+            }
+
+            &__blocked {
+              display: flex;
+              align-items: center;
+              &::before {
+                content: '';
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                margin-inline-end: 4px;
+                @include mixins.color-svg(
+                  '../images/icons/v3/block/block.svg',
+                  currentColor
+                );
+              }
+            }
+
+            &__message-request {
+              @include mixins.font-body-2-bold;
+
+              @include mixins.light-theme {
+                color: variables.$color-gray-60;
+              }
+              @include mixins.dark-theme {
+                color: variables.$color-gray-25;
+              }
+            }
+
+            &__draft-prefix,
+            &__deleted-for-everyone {
+              font-style: italic;
+              margin-inline-end: 3px;
+            }
+
+            &__status-icon {
+              flex-shrink: 0;
+
+              margin-top: 4px;
+              width: 12px;
+              height: 12px;
+              display: inline-block;
+              margin-inline-start: 6px;
+
+              .module-conversation-list--width-narrow & {
+                display: none;
+              }
+
+              @mixin normal-status-icon($icon) {
+                @include mixins.light-theme {
+                  @include mixins.color-svg($icon, variables.$color-gray-45);
+                }
+                @include mixins.dark-theme {
+                  @include mixins.color-svg($icon, variables.$color-gray-25);
+                }
+              }
+
+              &--sending {
+                @include mixins.only-when-page-is-visible {
+                  animation: rotate 4s linear infinite;
+                }
+                @include mixins.light-theme {
+                  @include mixins.color-svg(
+                    '../images/icons/v3/message_status/messagestatus-sending.svg',
+                    variables.$color-gray-60
+                  );
+                }
+                @include mixins.dark-theme {
+                  @include mixins.color-svg(
+                    '../images/icons/v3/message_status/messagestatus-sending.svg',
+                    variables.$color-gray-45
+                  );
+                }
+              }
+
+              &--sent {
+                @include normal-status-icon(
+                  '../images/icons/v3/message_status/messagestatus-sent.svg'
+                );
+              }
+
+              &--delivered {
+                @include normal-status-icon(
+                  '../images/icons/v3/message_status/messagestatus-delivered.svg'
+                );
+                & {
+                  width: 18px;
+                }
+              }
+
+              &--read,
+              &--viewed {
+                @include normal-status-icon(
+                  '../images/icons/v3/message_status/messagestatus-read.svg'
+                );
+                & {
+                  width: 18px;
+                }
+              }
+
+              &--error,
+              &--partial-sent {
+                @include mixins.light-theme {
+                  @include mixins.color-svg(
+                    '../images/icons/v3/error/error-circle.svg',
+                    variables.$color-accent-red
+                  );
+                }
+                @include mixins.dark-theme {
+                  @include mixins.color-svg(
+                    '../images/icons/v3/error/error-circle.svg',
+                    variables.$color-accent-red
+                  );
+                }
+              }
+
+              &--paused {
+                @include mixins.light-theme {
+                  @include mixins.color-svg(
+                    '../images/icons/v3/error/error-circle.svg',
+                    variables.$color-gray-60
+                  );
+                }
+                @include mixins.dark-theme {
+                  @include mixins.color-svg(
+                    '../images/icons/v3/error/error-circle.svg',
+                    variables.$color-gray-45
+                  );
+                }
+              }
+            }
+          }
+        }
+
+        &__unread-indicators {
+          display: flex;
+          flex-direction: row;
+          gap: 4px;
+          flex-shrink: 0;
+          margin-inline-start: 10px;
+          margin-top: 1px;
+        }
+      }
+
+      &__checkbox {
+        -webkit-appearance: none;
+        background: variables.$color-white;
+        border-radius: 100%;
+        height: 20px;
+        margin-inline: 16px;
+        width: 20px;
+        min-width: 20px;
+        pointer-events: none;
+
+        @include mixins.light-theme {
+          border: 1px solid variables.$color-gray-15;
+        }
+        @include mixins.dark-theme {
+          border: 1px solid variables.$color-gray-80;
+        }
+
+        &:focus-visible {
+          outline: none;
+        }
+
+        @include mixins.light-theme {
+          &:focus-visible {
+            border-width: 2px;
+            border-color: variables.$color-ultramarine;
+            &:checked {
+              box-shadow: inset 0 0 0px 1px variables.$color-white;
+            }
+          }
+        }
+        @include mixins.dark-theme {
+          &:focus-visible {
+            border-width: 2px;
+            border-color: variables.$color-ultramarine-light;
+
+            &:checked {
+              box-shadow: inset 0 0 0px 1px variables.$color-black;
+            }
+          }
+        }
+
+        &:disabled:not(:checked) {
+          opacity: 0.5;
+        }
+
+        &:checked {
+          $icon: '../images/icons/v3/check/check.svg';
+
+          background: variables.$color-ultramarine;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &::before {
+            content: '';
+            display: block;
+            @include mixins.color-svg($icon, variables.$color-white);
+            & {
+              width: 13px;
+              height: 13px;
+            }
+          }
+
+          @include mixins.light-theme {
+            &:disabled {
+              background: variables.$color-gray-15;
+            }
+          }
+          @include mixins.dark-theme {
+            &:disabled {
+              background: variables.$color-gray-45;
+            }
+          }
+        }
+
+        &--container {
+          margin-inline-start: 8px;
+          /* prevent sibling content from pushing this smaller (min-width: the "!important" of width) */
+          min-width: 20px;
+        }
+      }
+    }
+
+    &--clear-filter-button {
+      height: $normal-row-height;
+    }
+
+    &--header {
+      @include mixins.font-body-1-bold;
+
+      align-items: flex-end;
+      display: flex;
+      height: 100%;
+      overflow-x: hidden;
+      padding-bottom: 8px;
+      padding-inline-start: 16px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      @include mixins.dark-theme {
+        color: variables.$color-gray-05;
+      }
+
+      .module-conversation-list--width-narrow & {
+        @include mixins.rounded-corners;
+        display: block;
+        height: 2px;
+        margin-block: 19px;
+        margin-inline: 14px 0;
+        padding-bottom: 0;
+        width: 48px;
+
+        // Hide the text, but keep it for screen readers.
+        color: transparent;
+        overflow: hidden;
+        text-indent: -99999px;
+
+        @include mixins.light-theme {
+          background: variables.$color-black-alpha-12;
+        }
+
+        @include mixins.dark-theme {
+          background: variables.$color-white-alpha-12;
+        }
+      }
+    }
+  }
+}

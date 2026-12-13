@@ -1,7 +1,7 @@
 {
   "name": "received",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -9,18 +9,29 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node build.mjs",
-    "test": "node --test test.mjs ui.test.mjs"
+    "test": "node test.mjs && node browser.test.mjs",
+    "local": "node local/server.mjs"
   },
   "dependencies": {
-    "@google-cloud/firestore": "9.4.1"
+    "@google-cloud/firestore": "9.4.1",
+    "@google-cloud/storage": "9.0.0"
   },
   "devDependencies": {
-    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/inter": "5.3.2",
     "@noble/curves": "2.5.0",
+    "@playwright/test": "1.66.0",
     "@scure/bip39": "2.5.0",
+    "classnames": "2.5.1",
     "esbuild": "0.28.2",
-    "jsdom": "31.2.0",
+    "lodash": "4.18.1",
     "lucide-static": "1.91.0",
-    "prettier": "3.10.2"
+    "prettier": "3.10.2",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-aria": "3.54.0",
+    "react-aria-components": "1.23.0",
+    "react-dom": "19.3.1",
+    "sass": "1.109.0",
+    "uuid": "14.0.3"
   }
 }

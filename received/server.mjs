@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { randomBytes, createHash, verify, createPublicKey } from 'node:crypto';
+import { createHmac, randomBytes, createHash, verify, createPublicKey } from 'node:crypto';
 import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -84,10 +84,66 @@ function throttle(id, n) {
   check(++e.count <= n, 429, 'Please wait a minute and try again.');
 }
 setInterval(() => limits.clear(), 120000).unref();
+function checkSession(a, token) {
+  check(a && a.expires > Date.now() && digest(token) === a.tokenHash, 401, 'This session ended. Sign in again.');
+}
+function ice() {
+  const host = process.env.TURN_HOST,
+    key = process.env.TURN_KEY?.trim();
+  if (!host || !key) return { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+  const username = Math.floor(Date.now() / 1000 + 3600) + ':' + randomBytes(10).toString('hex');
+  return {
+    iceServers: [
+      { urls: 'stun:' + host + ':3478' },
+      {
+        urls: ['turn:' + host + ':3478?transport=udp', 'turn:' + host + ':3478?transport=tcp'],
+        username,
+        credential: createHmac('sha1', key).update(username).digest('base64'),
+      },
+    ],
+  };
+}
+const bucket = process.env.MEDIA_BUCKET
+  ? new (await import('@google-cloud/storage')).Storage().bucket(process.env.MEDIA_BUCKET)
+  : null;
+const media = new Map();
+async function attachment(op, b, token) {
+  await transact([b.user], (a) => {
+    checkSession(a, token);
+    return [{}];
+  });
+  if (op === 'upload') {
+    throttle('uploads:' + b.user, 8);
+    check(binary(b.data, 40, 11200000), 413, 'Choose a file under 8 MB.');
+    const id = randomBytes(24).toString('hex');
+    const raw = Buffer.from(b.data, 'base64');
+    if (bucket)
+      await bucket.file(id).save(raw, {
+        resumable: false,
+        contentType: 'application/octet-stream',
+        preconditionOpts: { ifGenerationMatch: 0 },
+      });
+    else if (!process.env.K_SERVICE) {
+      if (media.size >= 32) media.delete(media.keys().next().value);
+      media.set(id, raw);
+    } else check(false, 503, 'File storage unavailable.');
+    return { id };
+  }
+  check(typeof b.id === 'string' && /^[0-9a-f]{48}$/.test(b.id));
+  try {
+    const data = bucket ? (await bucket.file(b.id).download())[0] : media.get(b.id);
+    if (data) return { data: data.toString('base64') };
+  } catch (e) {
+    if (e.code !== 404) throw e;
+  }
+  check(false, 404, 'Attachment expired or unavailable.');
+}
 async function api(op, b, token, ip) {
   check(b && name(b.user), 400, 'Use 3–24 letters, numbers or underscores. Start with a letter.');
   const u = b.user;
-  throttle(ip, 180);
+  // Shared IPs are common on calls. Separate the account and network limits.
+  throttle(ip, 720);
+  if (token && binary(token, 44)) throttle('session:' + digest(token), 180);
   if (op === 'register' || op === 'login') throttle(ip + op, 10);
   if (op === 'register') {
     check(binary(b.pub, 44) && binary(b.tokenHash, 44));
@@ -128,10 +184,37 @@ async function api(op, b, token, ip) {
       ];
     });
   check(binary(token, 44), 401, 'Sign in again.');
+  if (op === 'upload' || op === 'download') return attachment(op, b, token);
+  if (op === 'batch') {
+    const items = b.items;
+    check(
+      Array.isArray(items) &&
+        items.length >= 1 &&
+        items.length <= 7 &&
+        items.every(
+          (x) => x && name(x.peer) && x.peer !== u && [2, 3].includes(x.kind) && binary(x.cipher, 32, 48000)
+        ) &&
+        new Set(items.map((x) => x.peer)).size === items.length
+    );
+    return transact([u, ...items.map((x) => x.peer)], (a, ...peers) => {
+      checkSession(a, token);
+      check(a.version === b.version, 409, 'Sync your inbox and try again.');
+      const next = { ...a, version: a.version + 1, vault: backup(b.vault) };
+      const updates = peers.map((p, i) => {
+        check(p, 404, 'Account unavailable.');
+        const { kind, cipher } = items[i],
+          queue = [...p.queue, { id: random(), from: u, identity: a.bundle.id, kind, cipher, time: Date.now() }];
+        check(queue.length <= 64 && JSON.stringify(queue).length < 290000, 409, 'A recipient�s inbox is full.');
+        return { ...p, queue };
+      });
+      return [{ version: next.version }, next, ...updates];
+    });
+  }
   const peer = op === 'lookup' || op === 'send';
   if (peer) check(name(b.peer) && u !== b.peer, 400, 'Enter another valid username.');
   return transact(peer ? [u, b.peer] : [u], (a, p) => {
     check(a && a.expires > Date.now() && digest(token) === a.tokenHash, 401, 'This session ended. Sign in again.');
+    if (op === 'ice') return [ice()];
     if (op === 'logout') return [{ ok: true }, { ...a, tokenHash: '', expires: 0 }];
     if (peer) check(p, 404, 'No account with that username.');
     if (op === 'lookup') return [{ bundle: p.bundle }];
@@ -178,12 +261,12 @@ const allowed = new Set([
 const server = createServer(async (req, res) => {
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
   );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), display-capture=(self), geolocation=()');
   try {
     const path = req.url.split('?')[0];
     if (req.method === 'GET') {
@@ -200,7 +283,7 @@ const server = createServer(async (req, res) => {
     req.setEncoding('utf8');
     for await (const chunk of req) {
       raw += chunk;
-      check(raw.length < 650000, 413);
+      check(raw.length < (path === '/api/upload' ? 11201000 : 970000), 413);
     }
     try {
       b = JSON.parse(raw);

@@ -2,3 +2,4 @@ node_modules/
 bridge/target/
 *.sqlite*
 .env*
+local/static/
