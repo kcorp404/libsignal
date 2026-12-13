@@ -100,6 +100,8 @@ try {
   console.log('Two-way messages OK');
   assert.equal(await a.locator('.timeline').count(), 1);
   if (process.env.SHOTS) await a.screenshot({ path: '../../messages.png' });
+  await b.getByRole('tab', { name: 'Forums' }).click();
+  await b.locator('.fr-post').first().waitFor();
   await click(a, 'Video call');
   await click(b, 'Answer with video');
   await Promise.all([media(a), media(b)]);
@@ -127,6 +129,8 @@ try {
   console.log('Screen track replacement OK');
   await click(a, 'Hang up');
   await b.locator('.call').waitFor({ state: 'detached' });
+  await b.getByRole('tab', { name: 'Chats' }).click();
+  await b.locator('[data-id="' + ids[0] + '"]').click();
   await click(b, 'Voice call');
   await click(a, 'Answer');
   await a.waitForFunction(

@@ -3,7 +3,7 @@ import { readFileSync as read, writeFileSync as write, copyFileSync, existsSync 
 import { resolve } from 'node:path';
 import * as sass from 'sass';
 const icons = {};
-for (const key of 'arrow-left chevron-left lock-keyhole key-round shield-check check copy log-out circle-help x loader-circle trash-2 circle-alert settings-2 pin pin-off archive archive-restore bell-off ban timer send mic plus smile search phone video edit more users paperclip square-pen file image download play pause reply forward pencil camera check-check message-square poll chart-no-axes-column bookmark sticky-note phone-incoming phone-outgoing phone-missed volume-2 contact user-round ellipsis-vertical moon monitor arrow-up circle-plus message-circle'.split(
+for (const key of 'messages-square quote arrow-left chevron-left lock-keyhole key-round shield-check check copy log-out circle-help x loader-circle trash-2 circle-alert settings-2 pin pin-off archive archive-restore bell-off ban timer send mic plus smile search phone video edit more users paperclip square-pen file image download play pause reply forward pencil camera check-check message-square poll chart-no-axes-column bookmark sticky-note phone-incoming phone-outgoing phone-missed volume-2 contact user-round ellipsis-vertical moon monitor arrow-up circle-plus message-circle'.split(
   ' '
 )) {
   const native = 'desktop/images/icons/v3/' + key + '/' + key + '.svg';
@@ -31,7 +31,9 @@ write(
     (_, path) => 'url("data:image/svg+xml;base64,' + read('desktop/' + path).toString('base64') + '")'
   ) +
     '\n' +
-    read('web.css', 'utf8')
+    read('web.css', 'utf8') +
+    '\n' +
+    read('forums.css', 'utf8')
 );
 export async function bundle(entry, out) {
   await build({

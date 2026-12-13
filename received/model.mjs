@@ -47,6 +47,24 @@ function apply(s, from, target, event, time, mine) {
   if (type === 'message') {
     if (!string(body) || c.messages.some((m) => m.id === id)) return;
     const msg = { id, from, body, time, mine };
+    const f = event.forumCitation;
+    if (
+      f?.version === 1 &&
+      string(f.thread, 36) &&
+      /^(hq-[0-8]|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/.test(f.thread) &&
+      string(f.sub, 21) &&
+      /^[a-zA-Z][a-zA-Z0-9_]+$/.test(f.sub) &&
+      f.sub !== 'lounge' &&
+      string(f.title, 250) &&
+      string(f.author, 24) &&
+      string(f.excerpt, 220) &&
+      Number.isSafeInteger(f.count) &&
+      f.count >= 0 &&
+      Number.isSafeInteger(f.score)
+    ) {
+      const { version, thread, sub, title, author, excerpt, count, score } = f;
+      msg.forumCitation = { version, thread, sub, title, author, excerpt, count, score };
+    }
     if (string(reply, 250)) msg.reply = reply;
     if (Number.isInteger(ttl) && ttl > 0 && ttl <= 604800) msg.expires = time + ttl * 1000;
     if (file && string(file.name, 255) && string(file.key, 44) && string(file.id, 48) && string(file.mime, 100))

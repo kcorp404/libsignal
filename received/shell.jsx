@@ -45,13 +45,13 @@ export function Setup({ name, heading, subtitle, children, back, actions, footer
     </div>
   );
 }
-export function Desktop({ tab, setTab, counts = {}, title, actions, side, children, reading, back }) {
+export function Desktop({ forums, tab, setTab, counts = {}, title, actions, side, children, reading, back }) {
   const [hidden, toggle] = useState(false),
     [width, widthChange] = useState(335);
   const props = {
     i18n,
-    navTabsCollapsed: hidden,
-    onToggleNavTabsCollapse: toggle,
+    navTabsCollapsed: tab === 'Forums' ? false : hidden,
+    onToggleNavTabsCollapse: tab === 'Forums' ? () => setTab('Chats') : toggle,
     hasPendingUpdate: false,
     hasFailedStorySends: false,
   };
@@ -79,6 +79,7 @@ export function Desktop({ tab, setTab, counts = {}, title, actions, side, childr
         {...props}
         selectedNavTab={tab}
         onChangeLocation={(v) => setTab(v.tab)}
+        renderForumsTab={() => forums}
         renderChatsTab={tab === 'Chats' ? panel : () => null}
         renderCallsTab={tab === 'Calls' ? panel : () => null}
         renderStoriesTab={tab === 'Stories' ? panel : () => null}

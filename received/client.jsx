@@ -3,6 +3,7 @@ import React, { useState as use, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Account, at, title, latest, fingerprint } from './model.mjs';
 import { fresh } from './crypto.mjs';
+import { Forums, CiteDialog, Citation } from './Forums.jsx';
 import { Calls, CallScreen } from './calls.jsx';
 import { Icon, Btn, Avatar, i18n } from './browser.jsx';
 import {
@@ -312,6 +313,7 @@ function Composer({ a, c, reply, clear, send, open }) {
           extra={
             <>
               <Btn label="Attach file" symbol="plus" onClick={() => input.current.click()} />
+              <Btn label="Cite thread" symbol="quote" onClick={() => open('Cite thread')} />
               <Btn label="Create poll" symbol="chart-no-axes-column" onClick={() => open('Poll')} />
             </>
           }
@@ -322,7 +324,9 @@ function Composer({ a, c, reply, clear, send, open }) {
   );
 }
 function Messenger({ a, s, engine, call }) {
-  const [tab, change] = use('Chats'),
+  const [tab, change] = use(location.hash.startsWith('#forums') ? 'Forums' : 'Chats'),
+    [share, setShare] = use(null),
+    [origin, setOrigin] = use(''),
     [active, pick] = use(''),
     [q, query] = use(''),
     [filter, find] = use(null),
@@ -350,13 +354,39 @@ function Messenger({ a, s, engine, call }) {
     show(name);
   }
   function choose(id) {
+    if (location.hash.startsWith('#forums')) history.replaceState(null, '', location.pathname);
+    setOrigin('');
     pick(id);
     find(null);
     respond('');
     open('');
     change('Chats');
   }
+  function forum(thread = '', back = '') {
+    pick('');
+    find(null);
+    respond('');
+    close();
+    query('');
+    arch(false);
+    setOrigin(back);
+    change('Forums');
+    location.hash = 'forums' + (thread ? '/thread/' + thread : '');
+  }
+  useEffect(() => {
+    function route() {
+      if (location.hash.startsWith('#forums')) {
+        change('Forums');
+        pick('');
+        close();
+      } else if (tab === 'Forums') choose(origin);
+    }
+    window.addEventListener('hashchange', route);
+    return () => window.removeEventListener('hashchange', route);
+  }, [tab, origin]);
   function to(t) {
+    if (t === 'Forums') return forum();
+    if (t === 'Chats' && origin) return choose(origin);
     choose('');
     change(t);
     query('');
@@ -376,7 +406,7 @@ function Messenger({ a, s, engine, call }) {
       r = setInterval(() => refresh((n) => n + 1), 10000);
     document.addEventListener('visibilitychange', tick);
     const keys = (e) => {
-      if (e.key === 'Escape' && !modal) {
+      if (e.key === 'Escape' && !modal && tab !== 'Forums') {
         if (filter !== null) find(null);
         else choose('');
       }
@@ -396,7 +426,7 @@ function Messenger({ a, s, engine, call }) {
       document.removeEventListener('visibilitychange', tick);
       window.removeEventListener('keydown', keys);
     };
-  }, [active, modal, filter]);
+  }, [active, modal, filter, tab]);
   useEffect(() => {
     if (c?.unread) {
       const last = latest(c);
@@ -599,6 +629,9 @@ function Messenger({ a, s, engine, call }) {
         <small>
           <Icon name="lock-keyhole" /> End-to-end encrypted
         </small>
+        <button className="fr-launch" onClick={() => forum()}>
+          <Icon name="messages-square" /> Forums In Received
+        </button>
       </div>
     ) : (
       <>
@@ -653,7 +686,11 @@ function Messenger({ a, s, engine, call }) {
                 {c.members && !m.mine && <b>@{m.from}</b>}
                 {m.reply && <blockquote>{m.reply}</blockquote>}
                 {m.file && <FileView file={m.file} a={a} />}
-                <span dir="auto">{m.body}</span>
+                {m.forumCitation ? (
+                  <Citation data={m.forumCitation} onOpen={() => forum(m.forumCitation.thread, active)} />
+                ) : (
+                  <span dir="auto">{m.body}</span>
+                )}
                 {m.options?.map((opt, index) => (
                   <button
                     className="option"
@@ -714,12 +751,50 @@ function Messenger({ a, s, engine, call }) {
             <Btn id="new" label="New chat" symbol="edit" onClick={() => open('New chat')} />
           ) : null
         }
+        forums={
+          tab === 'Forums' ? (
+            <Forums
+              a={a}
+              me={s.me}
+              dm={(user) => attempt(a.open([user]).then(choose))}
+              back={origin ? () => choose(origin) : null}
+              share={(post) => {
+                setShare(post);
+                open('Send to chat');
+              }}
+            />
+          ) : null
+        }
         side={side}
       >
         {content}
       </Desktop>
       {modal && (
         <Dialog name={modal} close={close}>
+          {(modal === 'Cite thread' || modal === 'Send to chat') && (
+            <CiteDialog
+              a={a}
+              s={s}
+              chats={chats}
+              active={active}
+              initial={modal === 'Cite thread' ? null : share}
+              busy={busy}
+              send={(data, dest, person) =>
+                run(async () => {
+                  const k = dest || (await a.open(person ? [person] : []));
+                  await a.send(k, {
+                    type: 'message',
+                    body: 'r/' + data.sub + ' · ' + data.title,
+                    forumCitation: data,
+                    ttl: at(a.s.chats, k)?.ttl,
+                    reply: active === k ? reply : undefined,
+                  });
+                  if (active === k) respond('');
+                  else choose(k);
+                })
+              }
+            />
+          )}
           {modal === 'New chat' && (
             <>
               {button('New group', () => open('New group'), 'users')}
@@ -894,7 +969,7 @@ function Messenger({ a, s, engine, call }) {
               )}
               {button('Copy', () => run(() => navigator.clipboard.writeText(chosen.body)), 'copy')}
               {button('Forward', () => open('Forward'), 'forward')}
-              {chosen.mine && chosen.body && button('Edit', () => open('Edit'), 'pencil')}
+              {chosen.mine && !chosen.forumCitation && chosen.body && button('Edit', () => open('Edit'), 'pencil')}
               {button(
                 'Delete for me',
                 () => run(() => update((x) => (x.messages = x.messages.filter((m) => m.id !== chosen.id)))),
@@ -915,7 +990,15 @@ function Messenger({ a, s, engine, call }) {
             chats.map(([k]) => (
               <div key={k}>
                 {button(title(s, k), () =>
-                  run(() => a.send(k, { type: 'message', body: chosen.body, file: chosen.file }))
+                  run(() =>
+                    a.send(k, {
+                      type: 'message',
+                      body: chosen.body,
+                      file: chosen.file,
+                      forumCitation: chosen.forumCitation,
+                      ttl: at(s.chats, k)?.ttl,
+                    })
+                  )
                 )}
               </div>
             ))}

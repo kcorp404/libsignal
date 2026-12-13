@@ -196,6 +196,7 @@ export type NavTabsProps = Readonly<{
   onToggleNavTabsCollapse: (collapsed: boolean) => void;
   renderCallsTab: () => ReactNode;
   renderChatsTab: () => ReactNode;
+  renderForumsTab: () => ReactNode;
   renderStoriesTab: () => ReactNode;
   renderSettingsTab: () => ReactNode;
   selectedNavTab: NavTab;
@@ -215,6 +216,7 @@ export function NavTabs({
   onToggleNavTabsCollapse,
   renderCallsTab,
   renderChatsTab,
+  renderForumsTab,
   renderStoriesTab,
   renderSettingsTab,
   selectedNavTab,
@@ -301,6 +303,14 @@ export function NavTabs({
           )}
           <NavTabsItem
             i18n={i18n}
+            id={NavTab.Forums}
+            label="Forums"
+            iconClassName="NavTabs__ItemIcon--Forums"
+            navTabClassName="NavTabs__Item--Forums"
+            unreadCount={0}
+          />
+          <NavTabsItem
+            i18n={i18n}
             id={NavTab.Settings}
             label={i18n('icu:NavTabs__ItemLabel--Settings')}
             iconClassName="NavTabs__ItemIcon--Settings"
@@ -318,6 +328,9 @@ export function NavTabs({
       </TabPanel>
       <TabPanel id={NavTab.Stories} className="NavTabs__TabPanel">
         {renderStoriesTab}
+      </TabPanel>
+      <TabPanel id={NavTab.Forums} className="NavTabs__TabPanel">
+        {renderForumsTab}
       </TabPanel>
       <TabPanel id={NavTab.Settings} className="NavTabs__TabPanel">
         {renderSettingsTab}

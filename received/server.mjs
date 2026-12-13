@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import { forums } from './forums.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createHmac, randomBytes, createHash, verify, createPublicKey } from 'node:crypto';
@@ -43,7 +44,7 @@ async function storage() {
     const users = new Firestore().collection('users');
     return (ids, fn) =>
       users.firestore.runTransaction(async (tx) => {
-        const refs = ids.map((k) => users.doc(k));
+        const refs = ids.map((k) => (k.startsWith('!') ? users.firestore.collection('forums').doc(k) : users.doc(k)));
         const records = await tx.getAll(...refs);
         const [response, ...updates] = fn(...records.map((r) => r.data()));
         updates.forEach((x, i) => {
@@ -184,6 +185,10 @@ async function api(op, b, token, ip) {
       ];
     });
   check(binary(token, 44), 401, 'Sign in again.');
+  if (op === 'forums') {
+    throttle('forums:' + u, 75);
+    return forums(transact, check, checkSession, name, b, token);
+  }
   if (op === 'upload' || op === 'download') return attachment(op, b, token);
   if (op === 'batch') {
     const items = b.items;

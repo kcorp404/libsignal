@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node build.mjs",
-    "test": "node test.mjs && node browser.test.mjs",
+    "test": "node test.mjs && node forums.test.mjs && node browser.test.mjs",
     "local": "node local/server.mjs"
   },
   "dependencies": {

@@ -14,6 +14,18 @@ Received is an experimental browser messenger with an independent backend. It ru
 
 Signing in on another device replaces the previous session. Refreshing the page clears access. The server expires sessions after 12 hours. Keep the app open for incoming calls. Browsers may suspend background tabs.
 
+## Forums In Received
+
+Open [Forums](https://received-66296793630.northamerica-northeast1.run.app/#forums) with your Received username. Home shows your subscriptions once you join a community. All shows every accessible community. Choose the blue sidebar buttons to post text, share a link or create a community. On a small screen, expand the sidebar first. The starter discussions are labeled Received HQ.
+
+The interface and rankings take inspiration from [Reddit's archived source](https://github.com/reddit-archive/reddit/tree/753b17407e9a9dca09558526805922de24133d53), including the [ranking functions](https://github.com/reddit-archive/reddit/blob/753b17407e9a9dca09558526805922de24133d53/r2/r2/lib/db/_sorts.pyx). Received implements its own React views, artwork, Node service and data model. It has no connection to Reddit accounts or payments.
+
+- **Visibility**. Threads and replies carry your username and are readable by signed-in Received users. The Lounge requires active Gold. The server stores forum content, subscriptions, votes, reports, receipts and inbox activity in readable form. Gold gifts can hide your name from the recipient. The service can still associate them with your account.
+- **Citations**. Choose the quotation mark in a chat, search for a thread, review its card and select Send citation. Alternatively choose send to chat on a post. Public thread cards carry a versioned snapshot of the title, excerpt, author, community, score and comment count in the encrypted message. Opening one requests the current thread using the reader's session. Pasting a link sends plain text. The Lounge is excluded from the picker. Editing or deleting a post cannot revoke previously sent snapshots. A modified sender can forge a snapshot, so check the live thread when attribution matters.
+- **Gold**. The simulated checkout loads pretend creddits on the signed-in account. One buys 30 days of Gold for yourself or the author of a post or reply. There is no payment processor, card form, recurring charge or cash value. Transaction IDs prevent a retry from spending or granting the same credits twice.
+- **Moderation**. Community owners can edit the sidebar, review reports, pin or lock threads and remove posts or replies. Reports on the starter communities have no staffed review queue. Refresh a thread to see new replies.
+- **Scope**. This small trial uses separate transactional records for the directory, individual discussions, profiles and orders. Each has a 900,000-byte limit. Comments nest up to 15 levels. There is no complete legacy Reddit feature set, advertising, wiki, custom CSS, automated moderation or Reddit data import.
+
 ## Desktop renderer and calling
 
 The [renderer port](desktop/README.md) uses React components, Sass and symbols from Signal Desktop. The registration page accepts a username and a random key. An [independent local experiment](local/README.md) can request a linked device on the actual Signal network through signal-cli. Do not expose the local bridge to the internet.

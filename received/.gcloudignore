@@ -2,6 +2,7 @@
 !Dockerfile
 !package*.json
 !server.mjs
+!forums.mjs
 !public/
 !public/**
 

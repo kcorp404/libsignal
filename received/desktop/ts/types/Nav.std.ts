@@ -61,6 +61,7 @@ export enum NavTab {
   Chats = 'Chats',
   Calls = 'Calls',
   Stories = 'Stories',
+  Forums = 'Forums',
   Settings = 'Settings',
 }
 
