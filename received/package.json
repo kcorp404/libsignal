@@ -1,0 +1,26 @@
+{
+  "name": "received",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test test.mjs ui.test.mjs"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "9.4.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@noble/curves": "2.5.0",
+    "@scure/bip39": "2.5.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.2.0",
+    "lucide-static": "1.91.0",
+    "prettier": "3.10.2"
+  }
+}

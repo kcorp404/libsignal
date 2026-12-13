@@ -1,0 +1,2501 @@
+var P={"arrow-right":`
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+`,"arrow-left":`
+<svg aria-hidden="true"
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+`,"lock-keyhole":`
+<svg aria-hidden="true"
+  class="lucide lucide-lock-keyhole"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</svg>
+`,"key-round":`
+<svg aria-hidden="true"
+  class="lucide lucide-key-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+`,"shield-check":`
+<svg aria-hidden="true"
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+`,"user-round":`
+<svg aria-hidden="true"
+  class="lucide lucide-user-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg>
+`,check:`
+<svg aria-hidden="true"
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg>
+`,copy:`
+<svg aria-hidden="true"
+  class="lucide lucide-copy"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+`,"log-out":`
+<svg aria-hidden="true"
+  class="lucide lucide-log-out"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 17 5-5-5-5" />
+  <path d="M21 12H9" />
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+</svg>
+`,plus:`
+<svg aria-hidden="true"
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+`,send:`
+<svg aria-hidden="true"
+  class="lucide lucide-send"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg>
+`,"circle-help":`
+<svg aria-hidden="true"
+  class="lucide lucide-circle-help"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</svg>
+`,"code-xml":`
+<svg aria-hidden="true"
+  class="lucide lucide-code-xml"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" />
+</svg>
+`,x:`
+<svg aria-hidden="true"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+`,"loader-circle":`
+<svg aria-hidden="true"
+  class="lucide lucide-loader-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+</svg>
+`,search:`
+<svg aria-hidden="true"
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+`,"message-circle-plus":`
+<svg aria-hidden="true"
+  class="lucide lucide-message-circle-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+  <path d="M8 12h8" />
+  <path d="M12 8v8" />
+</svg>
+`,fingerprint:`
+<svg aria-hidden="true"
+  class="lucide lucide-fingerprint"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+  <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+  <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+  <path d="M2 12a10 10 0 0 1 18-6" />
+  <path d="M2 16h.01" />
+  <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+  <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+  <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+  <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+</svg>
+`,"trash-2":`
+<svg aria-hidden="true"
+  class="lucide lucide-trash-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+`,"circle-alert":`
+<svg aria-hidden="true"
+  class="lucide lucide-circle-alert"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" />
+</svg>
+`,eye:`
+<svg aria-hidden="true"
+  class="lucide lucide-eye"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+`,"eye-off":`
+<svg aria-hidden="true"
+  class="lucide lucide-eye-off"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />
+  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+  <path d="m2 2 20 20" />
+</svg>
+`,"chevron-right":`
+<svg aria-hidden="true"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+`,radio:`
+<svg aria-hidden="true"
+  class="lucide lucide-radio"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
+  <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
+  <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
+  <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
+  <circle cx="12" cy="12" r="2" />
+</svg>
+`,"settings-2":`
+<svg aria-hidden="true"
+  class="lucide lucide-settings-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>
+`};var tr=e=>e/2**32|0,nr=e=>e>>>0;function Pt(e,t,n,o){let r=tr(n),i=nr(n);e.setUint32(t,o?i:r,o),e.setUint32(t+4,o?r:i,o)}function De(e){return e instanceof Uint8Array||ArrayBuffer.isView(e)&&e.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in e&&e.BYTES_PER_ELEMENT===1}var Ue=e=>e?`"${e}" `:"";function ie(e,t=""){if(typeof e!="number")throw new TypeError(Ue(t)+"expected number, got "+typeof e);if(!Number.isSafeInteger(e)||e<0)throw new RangeError(Ue(t)+"expected integer >= 0, got "+e);return e}function Xt(e,t=""){if(typeof e!="boolean")throw new TypeError(Ue(t)+"expected boolean, got type="+typeof e);return e}function ne(e,t,n=""){if(De(e)&&(t===void 0||e.length===t))return e;t!==void 0&&ie(t,"length");let o=De(e),r=t!==void 0?` of length ${t}`:"",i=o?`length=${e.length}`:`type=${typeof e}`,s=Ue(n)+"expected Uint8Array"+r+", got "+i;throw o?new RangeError(s):new TypeError(s)}function ut(e,t=!0){if(t!==!0&&t!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof t);if(e.destroyed)throw new Error("hash was destroyed");if(t&&e.finished)throw new Error("digest() was already called")}function Wt(e,t){ne(e,void 0,"output");let n=t.outputLen;if(!(e.length>=n))throw new RangeError('"output" expected length >= '+n)}function ze(...e){for(let t=0;t<e.length;t++)e[t].fill(0)}function dt(e){return new DataView(e.buffer,e.byteOffset,e.byteLength)}var Gt=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",rr=Array.from({length:256},(e,t)=>t.toString(16).padStart(2,"0"));function He(e){if(ne(e),Gt)return e.toHex();let t=[],n="";for(let o of e)t.push(rr[o]),t.length===4096&&(n+=t.join(""),t.length=0);return n+t.join("")}function Yt(e){return e>=48&&e<=57?e-48:e>=65&&e<=70?e-55:e>=97&&e<=102?e-87:void 0}function Ze(e){if(typeof e!="string")throw new TypeError("hex string expected, got "+typeof e);if(Gt)try{return Uint8Array.fromHex(e)}catch(r){throw r instanceof SyntaxError?new RangeError(r.message):r}let t=e.length,n=t/2;if(t%2)throw new RangeError("hex string expected, got unpadded hex of length "+t);let o=new Uint8Array(n);for(let r=0,i=0;r<n;r++,i+=2){let s=Yt(e.charCodeAt(i)),a=Yt(e.charCodeAt(i+1));if(s===void 0||a===void 0){let l=e[i]+e[i+1];throw new RangeError('hex string expected, got non-hex character "'+l+'" at index '+i)}o[r]=s*16+a}return o}function ft(...e){let t=0;for(let o=0;o<e.length;o++){let r=e[o];ne(r),t+=r.length}let n=new Uint8Array(t);for(let o=0,r=0;o<e.length;o++){let i=e[o];n.set(i,r),r+=i.length}return n}function Kt(e,t,n,o=!1){let r=Uint8Array.prototype,i=Object.getPrototypeOf,s=ArrayBuffer.isView,a=Object.prototype.hasOwnProperty,l=Object.getOwnPropertyDescriptor(i(r),Symbol.toStringTag).get;return Object.freeze(Object.assign((c,d)=>o&&d!==void 0||!s(c)||i(c)!==r||l.call(c)!=="Uint8Array"||a.call(c,"length")||a.call(c,"buffer")||a.call(c,"byteOffset")||a.call(c,"byteLength")||c.length>t?e(c,d):n(c,c.length),e))}function or(e,t,n){let o=t(void 0);return e.outputLen=o.outputLen,e.blockLen=o.blockLen,e.canXOF=o.canXOF,e.create=r=>t(r),n&&Object.assign(e,n),Object.freeze(e)}function Jt(e,t){return or((o,r)=>{let i=e(r);try{return i.update(o).digest()}catch(s){throw i.destroy(),s}},e,t)}function Qt(e=32){ie(e,"bytesLength");let t=typeof globalThis=="object"?globalThis.crypto:null;if(typeof t?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(e>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${e}`);return t.getRandomValues(new Uint8Array(e))}var en=e=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,e])});var Ve=class{blockLen;outputLen;canXOF=!1;padOffset;isLE;buffer;view;finished=!1;length=0;pos=0;destroyed=!1;constructor(t,n,o,r){ie(t,"blockLen"),ie(n,"outputLen"),ie(o,"padOffset"),Xt(r,"isLE"),this.blockLen=t,this.outputLen=n,this.padOffset=o,this.isLE=r,this.buffer=new Uint8Array(t),this.view=dt(this.buffer)}update(t){ut(this),ne(t);let{view:n,buffer:o,blockLen:r}=this,i=t.length,s=!1;for(let a=0;a<i;){let l=Math.min(r-this.pos,i-a);if(l===r){if(i-a<2*r&&t.byteLength-a>=r){o.set(i===r?t:t.subarray(a,a+r)),this.process(n,0),o.fill(0),a+=r,s=!0;continue}let u=dt(t);for(;r<=i-a;a+=r)this.process(u,a);s=!0;continue}o.set(a===0&&l===i?t:t.subarray(a,a+l),this.pos),this.pos+=l,a+=l,this.pos===r&&(this.process(n,0),this.pos=0,s=!0)}return this.length+=t.length,s&&this.roundClean(),this}digestInto(t){ut(this),Wt(t,this),this.finished=!0;let{buffer:n,view:o,blockLen:r,isLE:i}=this,{pos:s}=this;n[s++]=128,n.fill(0,s),this.padOffset>r-s&&(this.process(o,0),n.fill(0)),Pt(o,r-8,this.length*8,i),this.process(o,0),this.roundClean();let a=this.outputLen,l=a/4,u=this.get();if(a%4||l>u.length)throw new Error("invalid outputLen");for(let c=0,d=0;c<l;c++,d+=4){let p=u[c];i?(t[d]=p,t[d+1]=p>>>8,t[d+2]=p>>>16,t[d+3]=p>>>24):(t[d]=p>>>24,t[d+1]=p>>>16,t[d+2]=p>>>8,t[d+3]=p)}}digest(){let{buffer:t,outputLen:n}=this;this.digestInto(t);let o=t.slice(0,n);return this.destroy(),o}_cloneIntoMeta(t){let{buffer:n,length:o,finished:r,destroyed:i,pos:s}=this;return t.destroyed=i,t.finished=r,t.length=o,t.pos=s,s&&t.buffer.set(n),t}clone(){return this._cloneInto()}};var ht=Uint32Array.from([1779033703,4089235720,3144134277,2227873595,1013904242,4271175723,2773480762,1595750129,1359893119,2917565137,2600822924,725511199,528734635,4215389547,1541459225,327033209]);function ir(e,t,n){e[t]=n>>>24,e[t+1]=n>>>16,e[t+2]=n>>>8,e[t+3]=n}var tn=(()=>{let e=new Uint32Array(160),t=BigInt,n=t(2),o=t(3),r=t(2**32);for(let i=2,s=0;s<160;i++){let a=2;for(;i%a;)a++;if(a<i)continue;let l=t(i)<<t(192),u=t(Math.ceil(Math.cbrt(i)*2**40))<<t(24),c;do c=u,u=(n*c+l/(c*c))/o;while(u<c);e[s++]=Number(c/r),e[s++]=Number(c%r)}return e})(),Pe=new Uint32Array(16),Ye=new Uint32Array(16),sr=new Int32Array(16),pt=!1;function rn(e,t,n){let o=e[0]|0,r=e[1]|0,i=e[2]|0,s=e[3]|0,a=e[4]|0,l=e[5]|0,u=e[6]|0,c=e[7]|0,d=e[8]|0,p=e[9]|0,v=e[10]|0,k=e[11]|0,A=e[12]|0,y=e[13]|0,$=e[14]|0,H=e[15]|0;for(let f=0;f<80;f++){let g=f&15;if(f>=16){let h=t[g+1&15],m=n[g+1&15],E=t[g+14&15],B=n[g+14&15],V=h>>>1^m<<31^h>>>8^m<<24^h>>>7,X=h<<31^m>>>1^h<<24^m>>>8^h<<25^m>>>7,J=E>>>19^B<<13^E<<3^B>>>29^E>>>6,ee=E<<13^B>>>19^E>>>29^B<<3^E<<26^B>>>6,te=n[g+9&15]+n[g]+(X>>>0)+(ee>>>0);t[g]=t[g+9&15]+t[g]+V+J+(te/2**32|0),n[g]=te}let x=d>>>14^p<<18^d>>>18^p<<14^d<<23^p>>>9,S=d<<18^p>>>14^d<<14^p>>>18^d>>>9^p<<23,I=(H>>>0)+tn[2*f+1]+n[g]+((y^p&(k^y))>>>0)+(S>>>0),M=$+tn[2*f]+t[g]+(A^d&(v^A))+x,R=o>>>28^r<<4^o<<30^r>>>2^o<<25^r>>>7,O=o<<4^r>>>28^o>>>2^r<<30^o>>>7^r<<25,C=o&i^a&(o^i),q=r&s^l&(r^s);$=A,H=y,A=v,y=k,v=d,k=p;let D=(c>>>0)+I;d=u+M+(D/2**32|0)|0,p=D|0,u=a,c=l,a=i,l=s,i=o,s=r;let Z=I+(O>>>0)+(q>>>0);o=M+R+C+(Z/2**32|0)|0,r=Z|0}let b=(e[1]>>>0)+(r>>>0);e[0]+=o+(b/2**32|0),e[1]=b,b=(e[3]>>>0)+(s>>>0),e[2]+=i+(b/2**32|0),e[3]=b,b=(e[5]>>>0)+(l>>>0),e[4]+=a+(b/2**32|0),e[5]=b,b=(e[7]>>>0)+(c>>>0),e[6]+=u+(b/2**32|0),e[7]=b,b=(e[9]>>>0)+(p>>>0),e[8]+=d+(b/2**32|0),e[9]=b,b=(e[11]>>>0)+(k>>>0),e[10]+=v+(b/2**32|0),e[11]=b,b=(e[13]>>>0)+(y>>>0),e[12]+=A+(b/2**32|0),e[13]=b,b=(e[15]>>>0)+(H>>>0),e[14]+=$+(b/2**32|0),e[15]=b}function nn(e,t,n){if(n+4<=t)return e[n]<<24|e[n+1]<<16|e[n+2]<<8|e[n+3];let o=0;for(let r=0;r<4&&n+r<=t;r++)o|=(n+r<t?e[n+r]:128)<<24-8*r;return o}function ar(e,t,n,o,r,i,s){r.set(n);let a=t<112?128:256;for(let u=0;u<a;u+=128){for(let c=0;c<16;c++)i[c]=nn(e,t,u+c*8),s[c]=nn(e,t,u+c*8+4);u+128===a&&(s[15]=t*8),rn(r,i,s)}let l=new Uint8Array(o);for(let u=0;u<o;u+=4)ir(l,u,r[u>>>2]);return l}function cr(e,t,n,o){let r=!pt,i=r?sr:new Int32Array(16),s=r?Pe:new Uint32Array(16),a=r?Ye:new Uint32Array(16);r&&(pt=!0);try{return ar(e,t,n,o,i,s,a)}finally{ze(i,s,a),r&&(pt=!1)}}function lr(e,t){let n=e.outputLen;return Kt(e,239,(o,r)=>cr(o,r,t,n))}var gt=class extends Ve{S;constructor(t,n){super(128,t,16,!1),this.S=new Int32Array(n)}get(){return this.S}_cloneInto(t){return(t||=new this.constructor).S.set(this.S),this._cloneIntoMeta(t)}process(t,n){for(let o=0;o<16;o++,n+=8)Pe[o]=t.getUint32(n),Ye[o]=t.getUint32(n+4);rn(this.S,Pe,Ye)}roundClean(){ze(Pe,Ye)}destroy(){this.destroyed=!0,ze(this.buffer,this.S)}},wt=class extends gt{constructor(){super(64,ht)}};var mt=lr(Jt(()=>new wt,en(3)),ht);function We(e,t,n=()=>{}){if(!Array.isArray(e))throw new TypeError(`"${t}" expected array, got type=${typeof e}`);for(let o=0;o<e.length;o++)n(e[o],`${t}[${o}]`);return e}var U=(e,t,n)=>ne(e,t,n),be=ie;function ae(e,t="object"){if(e===null||typeof e!="object"||Array.isArray(e)||ArrayBuffer.isView(e)||Object.prototype.toString.call(e)!=="[object Object]")throw new TypeError(t==="object"?"expected valid options object":`"${t}" expected object, got type=${typeof e}`);return e}var on=(e,t)=>Object.prototype.hasOwnProperty.call(e,t);function _(e,t){let n=e;if(on(n,t))return e[t];if(t in n){for(let o=Object.getPrototypeOf(n);o!==null;o=Object.getPrototypeOf(o))if(on(o,t)){if(o===Object.prototype)return;throw new TypeError(`param "${String(t)}" is invalid: expected own property`)}}}function fe(e,t){if(typeof e!="function")throw new TypeError(`"${t}" is invalid: expected function, got ${typeof e}`);return e}var an=He,yt=(...e)=>ft(...e),cn=e=>Ze(e),ke=De,bt=e=>Qt(e),Xe=BigInt(0),sn=BigInt(1),ur=e=>e?`"${e}" `:"";function G(e,t=""){if(typeof e!="boolean")throw new TypeError(ur(t)+"expected boolean, got type="+typeof e);return e}function dr(e){if(typeof e=="bigint"){if(!ce(e))throw new RangeError("positive bigint expected, got "+e)}else be(e);return e}function Be(e,t=""){if(typeof e!="number"){let n=t&&`"${t}" `;throw new TypeError(n+"expected number, got type="+typeof e)}if(!Number.isSafeInteger(e)){let n=t&&`"${t}" `;throw new RangeError(n+"expected safe integer, got "+e)}}function ln(e){if(typeof e!="string")throw new TypeError("hex string expected, got "+typeof e);return e===""?Xe:BigInt("0x"+e)}function Ge(e){return ln(He(e))}function xe(e){return ln(He(le(ne(e)).reverse()))}function xt(e,t){if(ie(t),t===0)throw new Error("zero output length is invalid");e=dr(e);let n=t*2,o=e.toString(16);if(o.length>n)throw new RangeError("number is too large");return Ze(o.padStart(n,"0"))}function un(e,t){return xt(e,t).reverse()}function le(e){return Uint8Array.from(U(e))}function ce(e){return typeof e=="bigint"&&Xe<=e}function vt(e,t,n){return ce(e)&&ce(t)&&ce(n)&&t<=e&&e<n}function Et(e,t,n,o){if(!vt(t,n,o))throw new RangeError("expected valid "+e+": "+n+" <= n < "+o+", got "+t)}function kt(e){if(e<Xe)throw new Error("expected non-negative bigint, got "+e);return e===Xe?0:e.toString(2).length}var dn=e=>(be(e,"n"),(sn<<BigInt(e))-sn);function re(e,t={},n={},o="object"){ae(e,o),ae(t,"fields"),ae(n,"optFields");function r(s,a,l){let u=o==="object"?`param "${String(s)}"`:`"${o}.${String(s)}"`,c;if(!l&&a==="function")c=e[s];else try{c=_(e,s)}catch{throw new TypeError(`${u} is invalid: expected own property`)}if(l&&c===void 0)return;let d=typeof c;if(d!==a||c===null)throw new TypeError(`${u} is invalid: expected ${a}, got ${d}`)}let i=(s,a)=>Object.entries(s).forEach(([l,u])=>r(l,u,a));i(t,!1),i(n,!0)}var N=BigInt(0),T=BigInt(1),he=BigInt(2),pn=BigInt(3),Bt=BigInt(4),gn=BigInt(5),fr=BigInt(7),wn=BigInt(8),hr=BigInt(9),pr=BigInt(15),mn=BigInt(16),gr=BigInt("0x10000000000000000");function j(e,t){if(t<=N)throw new Error("mod: expected positive modulus, got "+t);let n=e%t;return n>=N?n:t+n}function wr(e,t,n){if(n<=T)throw new Error("pow: expected modulus > 1, got "+n);if(typeof t!="bigint")throw new TypeError("invalid exponent: expected bigint, got "+typeof t);if(t<N)throw new Error("invalid exponent, negatives unsupported");if(t===N)return T;if(t===T)return e;let o=e%n;if(o<N&&(o+=n),t<gr){let a=T;for(;t>N;)t&T&&(a=a*o%n),o=o*o%n,t>>=T;return a}let r=[];for(;t>N;)r.push(Number(t&pr)),t>>=Bt;let i=new Array(16);i[0]=T,i[1]=o;for(let a=2;a<16;a++)i[a]=i[a-1]*o%n;let s=i[r[r.length-1]];for(let a=r.length-2;a>=0;a--){s=s*s%n,s=s*s%n,s=s*s%n,s=s*s%n;let l=r[a];l!==0&&(s=s*i[l]%n)}return s}function Q(e,t,n){if(n<=T)throw new Error("pow2: expected modulus > 1, got "+n);if(t<N)throw new Error("pow2: expected non-negative exponent, got "+t);let o=e;for(;t-- >N;)o*=o,o%=n;return o}function fn(e,t){if(e===N)throw new Error("invert: expected non-zero number");if(t<=T)throw new Error("invert: expected modulus > 1, got "+t);let n=j(e,t),o=t,r=N,i=T;for(;n!==N;){let a=o/n,l=o-n*a,u=r-i*a;o=n,n=l,r=i,i=u}if(o!==T)throw new Error("invert: does not exist");return j(r,t)}function Ot(e,t,n){let o=e;if(!o.eql(o.sqr(t),n))throw new Error("Cannot find square root")}function _t(e,t){if((e&T)===N)throw new Error(t+": expected odd modulus, got "+e)}function yn(e,t){let n=e,o=(n.ORDER+T)/Bt,r=n.pow(t,o);return Ot(n,r,t),r}function mr(e,t){let n=e,o=(n.ORDER-gn)/wn,r=n.mul(t,he),i=n.pow(r,o),s=n.mul(t,i),a=n.mul(n.mul(s,he),i),l=n.mul(s,n.sub(a,n.ONE));return Ot(n,l,t),l}function yr(e){let t=Qe(e),n=bn(e),o=n(t,t.neg(t.ONE)),r=n(t,o),i=n(t,t.neg(o)),s=(e+fr)/mn;return((a,l)=>{let u=a,c=u.pow(l,s),d=u.mul(c,o),p=u.mul(c,r),v=u.mul(c,i),k=u.eql(u.sqr(d),l),A=u.eql(u.sqr(p),l);c=u.cmov(c,d,k),d=u.cmov(v,p,A);let y=u.eql(u.sqr(d),l),$=u.cmov(c,d,y);return Ot(u,$,l),$})}function bn(e){if(e<pn)throw new Error("sqrt is not defined for small field");_t(e,"tonelliShanks");let t=e-T,n=0;for(;t%he===N;)t/=he,n++;let o=he,r=Qe(e);for(;Oe(r,o)===1;)if(o++>1e3)throw new Error("Cannot find square root: probably non-prime P");if(n===1)return yn;let i=r.pow(o,t),s=(t+T)/he;return function(l,u){let c=l;if(c.is0(u))return u;if(Oe(c,u)!==1)throw new Error("Cannot find square root");let d=n,p=c.mul(c.ONE,i),v=c.pow(u,t),k=c.pow(u,s);for(;!c.eql(v,c.ONE);){if(c.is0(v))throw new Error("Cannot find square root: probably non-prime P");let A=1,y=c.sqr(v);for(;!c.eql(y,c.ONE);)if(A++,y=c.sqr(y),A===d)throw new Error("Cannot find square root");let $=T<<BigInt(d-A-1),H=c.pow(p,$);d=A,p=c.sqr(H),v=c.mul(v,p),k=c.mul(k,H)}return k}}function br(e){return _t(e,"Fp.sqrt"),e%Bt===pn?yn:e%wn===gn?mr:e%mn===hr?yr(e):bn(e)}var xn=(e,t)=>(j(e,t)&T)===T,xr=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function ve(e){if(ae(e,"field"),typeof e.ORDER!="bigint")throw new TypeError('param "ORDER" is invalid: expected bigint, got '+typeof e.ORDER);Be(e.BYTES,"BYTES"),Be(e.BITS,"BITS");for(let t of xr)fe(e[t],"field."+t);if(e.BYTES<1||e.BITS<1)throw new Error("invalid field: expected BYTES/BITS > 0");if(e.ORDER<=T)throw new Error("invalid field: expected ORDER > 1, got "+e.ORDER);return e}function Je(e,t,n=!1){ve(e),We(t,"nums"),G(n,"passZero");let o=e,r=new Array(t.length).fill(n?o.ZERO:void 0),i=t.reduce((a,l,u)=>o.is0(l)?a:(r[u]=a,o.mul(a,l)),o.ONE),s=o.inv(i);return t.reduceRight((a,l,u)=>o.is0(l)?a:(r[u]=o.mul(a,r[u]),o.mul(a,l)),s),r}function Oe(e,t){ve(e);let n=e;_t(n.ORDER,"FpLegendre");let o=(n.ORDER-T)/he,r=n.pow(t,o),i=n.eql(r,n.ONE),s=n.eql(r,n.ZERO),a=n.eql(r,n.neg(n.ONE));if(!i&&!s&&!a)throw new Error("invalid Legendre symbol result");return i?1:s?0:-1}function vr(e,t){if(t!==void 0&&be(t),e<=N)throw new Error("invalid n length: expected positive n, got "+e);if(t!==void 0&&t<1)throw new Error("invalid n length: expected positive bit length, got "+t);let n=kt(e);if(t!==void 0&&t<n)throw new Error(`invalid n length: expected nBitLength (${t}) >= bitLen(n) (${n})`);let o=t!==void 0?t:n,r=Math.ceil(o/8);return{nBitLength:o,nByteLength:r}}var hn=new WeakMap,Ke=class{ORDER;BITS;BYTES;isLE;ZERO=N;ONE=T;_lengths;_mod;constructor(t,n={}){if(t<=T)throw new Error("invalid field: expected ORDER > 1, got "+t);let o;this.isLE=!1,re(n,{},{BITS:"number",sqrt:"function",isLE:"boolean",allowedLengths:"object",modFromBytes:"boolean"});let r=_(n,"BITS"),i=_(n,"sqrt"),s=_(n,"isLE"),a=_(n,"allowedLengths"),l=_(n,"modFromBytes");typeof r=="number"&&(o=r),typeof i=="function"&&Object.defineProperty(this,"sqrt",{value:i,enumerable:!0}),typeof s=="boolean"&&(this.isLE=s),a&&(this._lengths=Object.freeze(a.slice())),typeof l=="boolean"&&(this._mod=l);let{nBitLength:u,nByteLength:c}=vr(t,o);if(c>2048)throw new Error("invalid field: expected ORDER of <= 2048 bytes");this.ORDER=t,this.BITS=u,this.BYTES=c,Object.freeze(this)}create(t){return j(t,this.ORDER)}isValid(t){if(typeof t!="bigint")throw new TypeError("invalid field element: expected bigint, got "+typeof t);return N<=t&&t<this.ORDER}is0(t){return t===N}isValidNot0(t){return!this.is0(t)&&this.isValid(t)}isOdd(t){return(t&T)===T}neg(t){return j(-t,this.ORDER)}eql(t,n){return t===n}sqr(t){return j(t*t,this.ORDER)}add(t,n){return j(t+n,this.ORDER)}sub(t,n){return j(t-n,this.ORDER)}mul(t,n){return j(t*n,this.ORDER)}pow(t,n){return wr(t,n,this.ORDER)}div(t,n){return j(t*fn(n,this.ORDER),this.ORDER)}sqrN(t){return t*t}addN(t,n){return t+n}subN(t,n){return t-n}mulN(t,n){return t*n}inv(t){return fn(t,this.ORDER)}sqrt(t){let n=hn.get(this);return n||hn.set(this,n=br(this.ORDER)),n(this,t)}toBytes(t){return this.isLE?un(t,this.BYTES):xt(t,this.BYTES)}fromBytes(t,n=!1){U(t),G(n,"skipValidation");let{_lengths:o,BYTES:r,isLE:i,ORDER:s,_mod:a}=this;if(o){if(t.length<1||!o.includes(t.length)||t.length>r)throw new Error("Field.fromBytes: expected "+o+" bytes, got "+t.length);let u=new Uint8Array(r);u.set(t,i?0:u.length-t.length),t=u}if(t.length!==r)throw new Error("Field.fromBytes: expected "+r+" bytes, got "+t.length);let l=i?xe(t):Ge(t);if(a&&(l=j(l,s)),!n&&!this.isValid(l))throw new Error("invalid field element: outside of range 0..ORDER");return l}invertBatch(t){return Je(this,t,!0)}cmov(t,n,o){return G(o,"condition"),o?n:t}};function Qe(e,t={}){return Object.freeze(Ke.prototype),new Ke(e,t)}var At=BigInt(0),_e=BigInt(1),Er=BigInt(4),Tt=16,vn=128,kr=5,En=2**31;function Te(e){let t=e;if(typeof t!="function")throw new TypeError('"Point" expected constructor, got type='+typeof e);fe(t.fromAffine,"Point.fromAffine"),fe(t.fromBytes,"Point.fromBytes"),fe(t.fromHex,"Point.fromHex"),ae(t.BASE,"Point.BASE"),ae(t.ZERO,"Point.ZERO"),ve(t.Fp),ve(t.Fn)}function Bn(e,t){Te(e),On(t,e);let n=Je(e.Fp,t.map(o=>o.Z));return t.map((o,r)=>e.fromAffine(o.toAffine(n[r])))}function Br(e,t,n=1){if(be(e,"windowSize"),e<n||e>t)throw new RangeError("invalid window size, expected ["+n+".."+t+"], got W="+e)}function Or(e,t){let n=e*(4*t+128);if(n>En)throw new RangeError("invalid window size: table would need ~"+Math.ceil(n/2**20)+" MiB, max "+En/2**20+" MiB")}function _r(e,t){if(e!==void 0){fe(e,"randomBytes");try{let n=e(t);if(!ke(n)||n.length!==t)return}catch{return}return e}}function On(e,t){We(e,"points"),e.forEach((n,o)=>{if(!(n instanceof t))throw new Error("invalid point at index "+o)})}function Tr(e,t,n){if(!Array.isArray(e))throw new Error("array of scalars expected");e.forEach((o,r)=>{if(!(n===void 0?t.isValid(o):ce(o)&&o<n))throw new Error("invalid scalar at index "+r)})}var _n=new WeakMap;function Rt(e){return _n.get(e)||1}function Rr(e,t){let n=e.double(),o=[e];for(let r=1;r<t;r++)o.push(o[r-1].add(n));return o}function Ar(e,t){let n=2**t,o=n/2,r=BigInt(n-1),i=[];for(;e>At;){let s=0;e&_e&&(s=Number(e&r),s>=o&&(s-=n),e-=BigInt(s)),i.push(s),e>>=_e}return i}function Sr(e,t,n){let o=2**t,r=o/2,i=BigInt(o-1),s=BigInt(t),a=[];for(let l=0;l<n;l++){let u=Number(e&i);e>>=s,u>r&&(u-=o,e+=_e),a.push(u)}if(e!==At)throw new Error("invalid wnaf");return a}function Ir(e,t,n){let o=0;for(let i of n)o=Math.max(o,i.length);let r=e;for(let i=o-1;i>=0;i--){i!==o-1&&(r=r.double());for(let s=0;s<n.length;s++){let a=n[s][i];if(a){let l=t[s][Math.abs(a)-1>>1];r=r.add(a<0?l.negate():l)}}}return r}var et=class{Point;BASE;ZERO;randomBytes;wnafPrecomputes=new WeakMap;baseCanBeBlinded;bits;constructor(t,n){Te(t),this.randomBytes=_r(n,Tt),this.Point=t,this.BASE=t.BASE,this.ZERO=t.ZERO,this.bits=t.Fn.BITS}buildWnafTable(t,n,o){let r=Math.ceil(o/n)+1,i=2**(n-1),s=[],a=t;for(let l=0;l<r;l++){let u=a;for(let c=0;c<i;c++)s.push(u),u=u.add(a);a=s[s.length-1].double()}return{W:n,bits:o,windows:r,comp:s}}wnafCachedCT(t,n){let{W:o,windows:r,comp:i}=t,s=2**(o-1),a=Sr(n,o,r),l=this.ZERO,u=this.BASE;for(let c=0;c<r;c++){let d=a[c],p=c*s,v=Math.abs(d)-1,k=i[p];for(let y=1;y<s;y++)k=y===v?i[p+y]:k;let A=k.negate();d===0?u=u.add(i[p]):l=l.add(d<0?A:k)}return{p:l,f:u}}getWnafPrecomputes(t,n,o,r){let i=this.wnafPrecomputes.get(n),s=i?.find(a=>a.W===t&&a.bits===o);return s||(s=this.buildWnafTable(n,t,o),typeof r=="function"&&(s={...s,comp:r(s.comp)}),i||(i=[],this.wnafPrecomputes.set(n,i)),i.push(s)),s}assertPoint(t){if(!(t instanceof this.Point))throw new TypeError('"point" expected Point instance, got type='+typeof t)}validateMulInput(t,n){if(this.assertPoint(t),!vt(n,_e,this.Point.Fn.ORDER))throw new Error("invalid scalar")}runCT(t,n,o,r){let i=Rt(t);return i===1?this.fixedWindowCT(t,n,o):this.wnafCachedCT(this.getWnafPrecomputes(i,t,o,r),n)}mulCT(t,n,o){return this.validateMulInput(t,n),this.runCT(t,n,this.bits,o)}mulCTBlinded(t,n,o){if(this.validateMulInput(t,n),this.randomBytes===void 0)throw new Error("randomBytes is required for scalar blinding");let r=this.Point.Fn.BITS+vn,i=this.randomBytes(Tt);if(!ke(i)||i.length!==Tt)throw new Error("randomBytes returned invalid byte array");i[0]=i[0]&63|128;let s=n+Ge(i)*this.Point.Fn.ORDER;return this.runCT(t,s,r,o)}fixedWindowCT(t,n,o){let r=kr,i=1<<r,s=dn(r),a=new Array(i);a[0]=this.ZERO;for(let c=1;c<i;c++)a[c]=a[c-1].add(t);let l=Math.ceil(o/r),u=this.ZERO;for(let c=l-1;c>=0;c--){if(c!==l-1)for(let v=0;v<r;v++)u=u.double();let d=Number(n>>BigInt(c*r)&s),p=a[0];for(let v=1;v<i;v++)p=v===d?a[v]:p;u=u.add(p)}return{p:u,f:u}}shouldBlind(t,n){return this.randomBytes===void 0?!1:n===_e?!0:t!==this.BASE?!1:(this.baseCanBeBlinded===void 0&&(this.baseCanBeBlinded=this.mulUnsafe(this.BASE,this.Point.Fn.ORDER).is0()),this.baseCanBeBlinded)}mulSecret(t,n,o,r){return this.shouldBlind(t,o)?this.mulCTBlinded(t,n,r):this.mulCT(t,n,r)}mulUnsafe(t,n,o){if(this.assertPoint(t),!ce(n))throw new Error("invalid scalar");let r=Rt(t);if(r===1||n>=this.Point.Fn.ORDER)return jr(this.Point,[t],[n],!0);let i=this.getWnafPrecomputes(r,t,this.bits,o);return this.wnafCachedCT(i,n).p}setWindowSize(t,n){this.assertPoint(t),Br(n,this.bits);let o=Math.ceil((this.bits+vn)/n)+1;Or(o*2**(n-1),this.Point.Fp.BYTES),_n.set(t,n),this.wnafPrecomputes.delete(t)}hasWindowSize(t){return Rt(t)!==1}};function jr(e,t,n,o=!1){if(Te(e),On(t,e),G(o,"allowOversized"),Tr(n,e.Fn,o?e.Fn.ORDER**Er:void 0),t.length!==n.length)throw new Error("arrays of points and scalars must have equal length");let r=t.map(s=>Rr(s,4)),i=n.map(s=>Ar(s,4));return Ir(e.ZERO,r,i)}function kn(e,t,n){if(t){if(t.ORDER!==e)throw new Error("Field.ORDER must match order: Fp == p, Fn == n");return ve(t),t}else return Qe(e,{isLE:n})}function Tn(e,t,n={},o){if(e!=="weierstrass"&&e!=="edwards")throw new Error('expected curve type "weierstrass" or "edwards"');if(o===void 0&&(o=e==="edwards"),!t||typeof t!="object")throw new Error(`expected valid ${e} CURVE object`);re(n);let r=e==="weierstrass"?"b":"d",i={};for(let l of["p","n","h","Gx","Gy","a",r]){let u=_(t,l);u!==void 0&&(i[l]=u)}for(let l of["p","n","h"]){let u=i[l];if(!(ce(u)&&u!==At))throw new Error(`CURVE.${l} must be positive bigint`)}let s=kn(i.p,_(n,"Fp"),o),a=kn(i.n,_(n,"Fn"),o);for(let l of["Gx","Gy","a",r])if(!s.isValid(i[l]))throw new Error(`CURVE.${l} must be valid field element of CURVE.Fp`);return t=Object.freeze({...t,...i}),{CURVE:t,Fp:s,Fn:a}}function Rn(e,t){return function(o){let r=e(o);return{secretKey:r,publicKey:t(r)}}}var tt=BigInt(0),Re=BigInt(1),nt=BigInt(2),Mr=BigInt(4),An=BigInt(8);function qr(e,t,n,o){let r=e.sqr(n),i=e.sqr(o),s=e.add(e.mul(t.a,r),i),a=e.add(e.ONE,e.mul(t.d,e.mul(r,i)));return e.eql(s,a)}function Sn(e,t={}){re(t,{},{FpFnLE:"boolean"},"extraOpts");let n=t,o=Tn("edwards",e,n,_(n,"FpFnLE")),{Fp:r,Fn:i}=o,s=o.CURVE,{h:a}=s;if(Oe(r,s.a)!==1)throw new Error("edwards: CURVE.a must be a square in Fp for complete addition formulas");if(Oe(r,s.d)!==-1)throw new Error("edwards: CURVE.d must be a non-square in Fp for complete addition formulas");re(n,{},{uvRatio:"function",randomBytes:"function"});let l=_(n,"randomBytes")??bt,u=_(n,"uvRatio"),c=nt<<BigInt(r.BYTES*8)-Re;if(!r.isLE)throw new RangeError("edwards: Fp must be little-endian");if(r.ORDER>=c>>Re)throw new RangeError("edwards: Fp needs a spare top bit for the sign of x, use wider Fp");function d(b){if(!r.isOdd)throw new Error("Field does not have .isOdd()");return r.isOdd(b)}let p=u===void 0?(b,f)=>{try{return{isValid:!0,value:r.sqrt(r.div(b,f))}}catch{return{isValid:!1,value:tt}}}:u;if(!qr(r,s,s.Gx,s.Gy))throw new Error("bad curve params: generator point");let v=r.eql(s.a,r.neg(r.ONE))?b=>r.neg(b):r.eql(s.a,r.ONE)?b=>b:b=>r.mul(s.a,b);function k(b,f,g=!1){let x=g?Re:tt;return Et("coordinate "+b,f,x,r.ORDER),f}function A(b){if(!(b instanceof y))throw new Error("EdwardsPoint expected")}class y{static BASE=new y(s.Gx,s.Gy,r.ONE,r.mul(s.Gx,s.Gy));static ZERO=new y(r.ZERO,r.ONE,r.ONE,r.ZERO);static Fp=r;static Fn=i;X;Y;Z;T;constructor(f,g,x,S){this.X=k("x",f),this.Y=k("y",g),this.Z=k("z",x,!0),this.T=k("t",S),Object.freeze(this)}static CURVE(){return s}static fromAffine(f){if(f instanceof y)throw new Error("extended point not allowed");let{x:g,y:x}=f||{};return k("x",g),k("y",x),new y(g,x,r.ONE,r.mul(g,x))}static fromBytes(f,g=!1){let x=r.BYTES,{a:S,d:I}=s;f=le(U(f,x,"point")),G(g,"zip215");let M=le(f),R=f[x-1];M[x-1]=R&-129;let O=xe(M),C=g?c:r.ORDER;Et("point.y",O,tt,C);let q=r.sqr(O),D=r.sub(q,r.ONE),Z=r.sub(r.mulN(I,q),S),{isValid:h,value:m}=p(D,Z);if(!h)throw new RangeError("bad point: invalid y coordinate");let E=d(m),B=(R&128)!==0;if(!g&&r.is0(m)&&B)throw new RangeError("bad point: x=0 and x_0=1");return B!==E&&(m=r.neg(m)),y.fromAffine({x:m,y:g?r.create(O):O})}static fromHex(f,g=!1){return y.fromBytes(cn(f),g)}get x(){return this.toAffine().x}get y(){return this.toAffine().y}precompute(f=6,g=!0){return G(g,"isLazy"),H.setWindowSize(this,f),g||this.multiply(nt),this}assertValidity(){let f=this,{a:g,d:x}=s;if(f.is0())throw new RangeError("bad point: ZERO");let{X:S,Y:I,Z:M,T:R}=f,O=r.sqr(S),C=r.sqr(I),q=r.sqr(M),D=r.sqr(q),Z=r.mul(O,g),h=r.mul(r.add(Z,C),q),m=r.add(D,r.mul(x,r.mul(O,C)));if(!r.eql(h,m))throw new RangeError("bad point: equation left != right (1)");let E=r.mul(S,I),B=r.mul(M,R);if(!r.eql(E,B))throw new RangeError("bad point: equation left != right (2)")}equals(f){A(f);let{X:g,Y:x,Z:S}=this,{X:I,Y:M,Z:R}=f,O=r.mul(g,R),C=r.mul(I,S),q=r.mul(x,R),D=r.mul(M,S);return r.eql(O,C)&&r.eql(q,D)}is0(){return this.equals(y.ZERO)}negate(){return new y(r.neg(this.X),this.Y,this.Z,r.neg(this.T))}double(){let{X:f,Y:g,Z:x}=this,S=r.sqr(f),I=r.sqr(g),M=r.mul(r.sqr(x),nt),R=v(S),O=r.addN(f,g),C=r.sub(r.subN(r.sqr(O),S),I),q=r.addN(R,I),D=r.subN(q,M),Z=r.subN(R,I),h=r.mul(C,D),m=r.mul(q,Z),E=r.mul(C,Z),B=r.mul(D,q);return new y(h,m,B,E)}add(f){A(f);let{d:g}=s,{X:x,Y:S,Z:I,T:M}=this,{X:R,Y:O,Z:C,T:q}=f,D=r.mul(x,R),Z=r.mul(S,O),h=r.mul(r.mulN(M,g),q),m=r.mul(I,C),E=r.sub(r.subN(r.mulN(r.addN(x,S),r.addN(R,O)),D),Z),B=r.subN(m,h),V=r.addN(m,h),X=r.sub(Z,v(D)),J=r.mul(E,B),ee=r.mul(V,X),te=r.mul(E,X),ye=r.mul(B,V);return new y(J,ee,ye,te)}subtract(f){return A(f),this.add(f.negate())}multiply(f){if(!i.isValidNot0(f))throw new RangeError("invalid scalar: expected 1 <= sc < curve.n");let{p:g,f:x}=H.mulSecret(this,f,a,$);return $([g,x])[0]}multiplyUnsafe(f){if(!i.isValid(f))throw new RangeError("invalid scalar: expected 0 <= sc < curve.n");return f===tt?y.ZERO:this.is0()||f===Re?this:H.mulUnsafe(this,f,$)}isSmallOrder(){return this.clearCofactor().is0()}isTorsionFree(){return H.mulUnsafe(this,s.n).is0()}toAffine(f){let g=this,x=f;if(x!=null&&typeof x!="bigint")throw new TypeError('"invertedZ" expected bigint, got type='+typeof x);let{X:S,Y:I,Z:M}=g,R=g.is0();x==null&&(x=R?r.create(An):r.inv(M));let O=r.mul(S,x),C=r.mul(I,x),q=r.mul(M,x);if(R)return{x:r.ZERO,y:r.ONE};if(!r.eql(q,r.ONE))throw new Error("invZ was invalid");return{x:O,y:C}}clearCofactor(){return a===Re?this:a===nt?this.double():a===Mr?this.double().double():a===An?this.double().double().double():this.multiplyUnsafe(a)}toBytes(){let{x:f,y:g}=this.toAffine(),x=r.toBytes(g);return x[x.length-1]|=d(f)?128:0,x}toHex(){return an(this.toBytes())}toString(){return`<Point ${this.is0()?"ZERO":this.toHex()}>`}}let $=b=>Bn(y,b),H=new et(y,l);return H.bits>=6&&y.BASE.precompute(6),Object.freeze(y.prototype),Object.freeze(y),y}function In(e,t,n={}){if(Te(e),typeof t!="function")throw new Error('"hash" function param is required');let o=t,r=n;re(r,{},{adjustScalarBytes:"function",randomBytes:"function",domain:"function",prehash:"function",zip215:"boolean",mapToCurve:"function",toMontgomery:"function",toMontgomerySecret:"function"});let i=_(r,"prehash"),{BASE:s,Fp:a,Fn:l}=e;if(!l.isLE)throw new RangeError("eddsa: Fn must be little-endian");let u=o.outputLen,c=2*a.BYTES;if(u!==void 0&&(Be(u,"hash.outputLen"),u!==c))throw new Error(`hash.outputLen must be ${c}, got ${u}`);let d=_(r,"randomBytes")??bt,p=_(r,"toMontgomery"),v=_(r,"toMontgomerySecret"),k=_(r,"adjustScalarBytes"),A=k===void 0?h=>h:k,y=_(r,"domain"),$=y===void 0?(h,m,E)=>{if(G(E,"phflag"),m.length||E)throw new Error("Contexts/pre-hash are not supported");return h}:y;function H(h){return l.create(xe(h))}function b(h){let m=O.secretKey;U(h,O.secretKey,"secretKey");let E=U(o(h),2*m,"hashedSecretKey"),B=A(E.slice(0,m)),V=E.slice(m,2*m),X=H(B);return{head:B,prefix:V,scalar:X}}function f(h){let{head:m,prefix:E,scalar:B}=b(h),V=s.multiply(B),X=V.toBytes();return{head:m,prefix:E,scalar:B,point:V,pointBytes:X}}function g(h){return f(h).pointBytes}function x(h=Uint8Array.of(),...m){let E=yt(...m);return H(o($(E,U(h,void 0,"context"),!!i)))}function S(h,m,E={}){re(E,{},{},"options"),h=le(U(h,void 0,"message"));let B=_(E,"context");B!==void 0&&(B=le(U(B,void 0,"context"))),i&&(h=i(h));let{prefix:V,scalar:X,pointBytes:J}=f(m),ee=x(B,V,h),te=s.multiply(ee).toBytes(),ye=x(B,te,J,h),$e=l.create(ee+ye*X);if(!l.isValid($e))throw new Error("sign failed: invalid s");let Ee=yt(te,l.toBytes($e));return U(Ee,O.signature,"result")}let I={zip215:_(r,"zip215")};function M(h,m,E,B=I){re(B);let V=_(B,"context"),X=_(B,"zip215"),J=X===void 0?!!I.zip215:X,ee=O.signature;h=le(U(h,ee,"signature")),m=U(m,void 0,"message"),E=le(U(E,O.publicKey,"publicKey")),J!==void 0&&G(J,"zip215"),$(Uint8Array.of(),V===void 0?Uint8Array.of():U(V,void 0,"context"),!!i),i&&(m=i(m));let te=ee/2,ye=h.subarray(0,te),$e=xe(h.subarray(te,ee)),Ee,Zt,Vt;try{Ee=e.fromBytes(E,J),Zt=e.fromBytes(ye,J),Vt=s.multiplyUnsafe($e)}catch{return!1}if(!J&&Ee.isSmallOrder())return!1;let Qn=x(V,ye,E,m);return Zt.add(Ee.multiplyUnsafe(Qn)).subtract(Vt).clearCofactor().is0()}let R=a.BYTES,O={secretKey:R,publicKey:R,signature:2*R,seed:R};function C(h){return h=h===void 0?d(O.seed):h,U(h,O.seed,"seed")}function q(h){return ke(h)&&h.length===O.secretKey}function D(h,m){m!==void 0&&G(m,"zip215");try{return!!e.fromBytes(h,m===void 0?I.zip215:m)}catch{return!1}}let Z={getExtendedPublicKey:f,randomSecretKey:C,isValidSecretKey:q,isValidPublicKey:D,toMontgomery(h){if(p===void 0)throw new Error("Montgomery conversion is not supported for this curve");return p(e.fromBytes(h))},toMontgomerySecret(h){if(v===void 0)throw new Error("Montgomery conversion is not supported for this curve");return v(h)}};return Object.freeze(O),Object.freeze(Z),Object.freeze({keygen:Rn(C,g),getPublicKey:g,sign:S,verify:M,utils:Z,Point:e,lengths:O})}var St=BigInt(1),jn=BigInt(2);var Cr=BigInt(5),Nr=BigInt(8),It=BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed"),Lr={p:It,n:BigInt("0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed"),h:Nr,a:BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec"),d:BigInt("0x52036cee2b6ffe738cc740797779e89800700a4d4141d8ab75eb4dca135978a3"),Gx:BigInt("0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a"),Gy:BigInt("0x6666666666666666666666666666666666666666666666666666666666666658")};function Fr(e){let t=BigInt(10),n=BigInt(20),o=BigInt(40),r=BigInt(80),i=It,a=e*e%i*e%i,l=Q(a,jn,i)*a%i,u=Q(l,St,i)*e%i,c=Q(u,Cr,i)*u%i,d=Q(c,t,i)*c%i,p=Q(d,n,i)*d%i,v=Q(p,o,i)*p%i,k=Q(v,r,i)*v%i,A=Q(k,r,i)*v%i,y=Q(A,t,i)*c%i;return{pow_p_5_8:Q(y,jn,i)*e%i,b2:a}}function Cn(e){return e[0]&=248,e[31]&=127,e[31]|=64,e}var Mn=BigInt("19681161376707505956807079304988542015446066515923890162744021073123829784752");function $r(e,t){let n=It,o=j(t*t*t,n),r=j(o*o*t,n),i=Fr(e*r).pow_p_5_8,s=j(e*o*i,n),a=j(t*s*s,n),l=s,u=j(s*Mn,n),c=a===e,d=a===j(-e,n),p=a===j(-e*Mn,n);return c&&(s=l),(d||p)&&(s=u),xn(s,n)&&(s=j(-s,n)),{isValid:c||d,value:s}}var jt=Sn(Lr,{uvRatio:$r}),qn=jt.Fp;function Dr(e){let{y:t}=e;return qn.toBytes(qn.div(St+t,St-t))}function Ur(e){let t=jt.Fp.BYTES;return ne(e,t),Cn(mt(e.subarray(0,t))).slice(0,t)}function zr(e){return In(jt,mt,Object.assign({adjustScalarBytes:Cn,toMontgomery:Dr,toMontgomerySecret:Ur,zip215:!0},e))}var Mt=zr({});var qt=Object.freeze(`abandon
+ability
+able
+about
+above
+absent
+absorb
+abstract
+absurd
+abuse
+access
+accident
+account
+accuse
+achieve
+acid
+acoustic
+acquire
+across
+act
+action
+actor
+actress
+actual
+adapt
+add
+addict
+address
+adjust
+admit
+adult
+advance
+advice
+aerobic
+affair
+afford
+afraid
+again
+age
+agent
+agree
+ahead
+aim
+air
+airport
+aisle
+alarm
+album
+alcohol
+alert
+alien
+all
+alley
+allow
+almost
+alone
+alpha
+already
+also
+alter
+always
+amateur
+amazing
+among
+amount
+amused
+analyst
+anchor
+ancient
+anger
+angle
+angry
+animal
+ankle
+announce
+annual
+another
+answer
+antenna
+antique
+anxiety
+any
+apart
+apology
+appear
+apple
+approve
+april
+arch
+arctic
+area
+arena
+argue
+arm
+armed
+armor
+army
+around
+arrange
+arrest
+arrive
+arrow
+art
+artefact
+artist
+artwork
+ask
+aspect
+assault
+asset
+assist
+assume
+asthma
+athlete
+atom
+attack
+attend
+attitude
+attract
+auction
+audit
+august
+aunt
+author
+auto
+autumn
+average
+avocado
+avoid
+awake
+aware
+away
+awesome
+awful
+awkward
+axis
+baby
+bachelor
+bacon
+badge
+bag
+balance
+balcony
+ball
+bamboo
+banana
+banner
+bar
+barely
+bargain
+barrel
+base
+basic
+basket
+battle
+beach
+bean
+beauty
+because
+become
+beef
+before
+begin
+behave
+behind
+believe
+below
+belt
+bench
+benefit
+best
+betray
+better
+between
+beyond
+bicycle
+bid
+bike
+bind
+biology
+bird
+birth
+bitter
+black
+blade
+blame
+blanket
+blast
+bleak
+bless
+blind
+blood
+blossom
+blouse
+blue
+blur
+blush
+board
+boat
+body
+boil
+bomb
+bone
+bonus
+book
+boost
+border
+boring
+borrow
+boss
+bottom
+bounce
+box
+boy
+bracket
+brain
+brand
+brass
+brave
+bread
+breeze
+brick
+bridge
+brief
+bright
+bring
+brisk
+broccoli
+broken
+bronze
+broom
+brother
+brown
+brush
+bubble
+buddy
+budget
+buffalo
+build
+bulb
+bulk
+bullet
+bundle
+bunker
+burden
+burger
+burst
+bus
+business
+busy
+butter
+buyer
+buzz
+cabbage
+cabin
+cable
+cactus
+cage
+cake
+call
+calm
+camera
+camp
+can
+canal
+cancel
+candy
+cannon
+canoe
+canvas
+canyon
+capable
+capital
+captain
+car
+carbon
+card
+cargo
+carpet
+carry
+cart
+case
+cash
+casino
+castle
+casual
+cat
+catalog
+catch
+category
+cattle
+caught
+cause
+caution
+cave
+ceiling
+celery
+cement
+census
+century
+cereal
+certain
+chair
+chalk
+champion
+change
+chaos
+chapter
+charge
+chase
+chat
+cheap
+check
+cheese
+chef
+cherry
+chest
+chicken
+chief
+child
+chimney
+choice
+choose
+chronic
+chuckle
+chunk
+churn
+cigar
+cinnamon
+circle
+citizen
+city
+civil
+claim
+clap
+clarify
+claw
+clay
+clean
+clerk
+clever
+click
+client
+cliff
+climb
+clinic
+clip
+clock
+clog
+close
+cloth
+cloud
+clown
+club
+clump
+cluster
+clutch
+coach
+coast
+coconut
+code
+coffee
+coil
+coin
+collect
+color
+column
+combine
+come
+comfort
+comic
+common
+company
+concert
+conduct
+confirm
+congress
+connect
+consider
+control
+convince
+cook
+cool
+copper
+copy
+coral
+core
+corn
+correct
+cost
+cotton
+couch
+country
+couple
+course
+cousin
+cover
+coyote
+crack
+cradle
+craft
+cram
+crane
+crash
+crater
+crawl
+crazy
+cream
+credit
+creek
+crew
+cricket
+crime
+crisp
+critic
+crop
+cross
+crouch
+crowd
+crucial
+cruel
+cruise
+crumble
+crunch
+crush
+cry
+crystal
+cube
+culture
+cup
+cupboard
+curious
+current
+curtain
+curve
+cushion
+custom
+cute
+cycle
+dad
+damage
+damp
+dance
+danger
+daring
+dash
+daughter
+dawn
+day
+deal
+debate
+debris
+decade
+december
+decide
+decline
+decorate
+decrease
+deer
+defense
+define
+defy
+degree
+delay
+deliver
+demand
+demise
+denial
+dentist
+deny
+depart
+depend
+deposit
+depth
+deputy
+derive
+describe
+desert
+design
+desk
+despair
+destroy
+detail
+detect
+develop
+device
+devote
+diagram
+dial
+diamond
+diary
+dice
+diesel
+diet
+differ
+digital
+dignity
+dilemma
+dinner
+dinosaur
+direct
+dirt
+disagree
+discover
+disease
+dish
+dismiss
+disorder
+display
+distance
+divert
+divide
+divorce
+dizzy
+doctor
+document
+dog
+doll
+dolphin
+domain
+donate
+donkey
+donor
+door
+dose
+double
+dove
+draft
+dragon
+drama
+drastic
+draw
+dream
+dress
+drift
+drill
+drink
+drip
+drive
+drop
+drum
+dry
+duck
+dumb
+dune
+during
+dust
+dutch
+duty
+dwarf
+dynamic
+eager
+eagle
+early
+earn
+earth
+easily
+east
+easy
+echo
+ecology
+economy
+edge
+edit
+educate
+effort
+egg
+eight
+either
+elbow
+elder
+electric
+elegant
+element
+elephant
+elevator
+elite
+else
+embark
+embody
+embrace
+emerge
+emotion
+employ
+empower
+empty
+enable
+enact
+end
+endless
+endorse
+enemy
+energy
+enforce
+engage
+engine
+enhance
+enjoy
+enlist
+enough
+enrich
+enroll
+ensure
+enter
+entire
+entry
+envelope
+episode
+equal
+equip
+era
+erase
+erode
+erosion
+error
+erupt
+escape
+essay
+essence
+estate
+eternal
+ethics
+evidence
+evil
+evoke
+evolve
+exact
+example
+excess
+exchange
+excite
+exclude
+excuse
+execute
+exercise
+exhaust
+exhibit
+exile
+exist
+exit
+exotic
+expand
+expect
+expire
+explain
+expose
+express
+extend
+extra
+eye
+eyebrow
+fabric
+face
+faculty
+fade
+faint
+faith
+fall
+false
+fame
+family
+famous
+fan
+fancy
+fantasy
+farm
+fashion
+fat
+fatal
+father
+fatigue
+fault
+favorite
+feature
+february
+federal
+fee
+feed
+feel
+female
+fence
+festival
+fetch
+fever
+few
+fiber
+fiction
+field
+figure
+file
+film
+filter
+final
+find
+fine
+finger
+finish
+fire
+firm
+first
+fiscal
+fish
+fit
+fitness
+fix
+flag
+flame
+flash
+flat
+flavor
+flee
+flight
+flip
+float
+flock
+floor
+flower
+fluid
+flush
+fly
+foam
+focus
+fog
+foil
+fold
+follow
+food
+foot
+force
+forest
+forget
+fork
+fortune
+forum
+forward
+fossil
+foster
+found
+fox
+fragile
+frame
+frequent
+fresh
+friend
+fringe
+frog
+front
+frost
+frown
+frozen
+fruit
+fuel
+fun
+funny
+furnace
+fury
+future
+gadget
+gain
+galaxy
+gallery
+game
+gap
+garage
+garbage
+garden
+garlic
+garment
+gas
+gasp
+gate
+gather
+gauge
+gaze
+general
+genius
+genre
+gentle
+genuine
+gesture
+ghost
+giant
+gift
+giggle
+ginger
+giraffe
+girl
+give
+glad
+glance
+glare
+glass
+glide
+glimpse
+globe
+gloom
+glory
+glove
+glow
+glue
+goat
+goddess
+gold
+good
+goose
+gorilla
+gospel
+gossip
+govern
+gown
+grab
+grace
+grain
+grant
+grape
+grass
+gravity
+great
+green
+grid
+grief
+grit
+grocery
+group
+grow
+grunt
+guard
+guess
+guide
+guilt
+guitar
+gun
+gym
+habit
+hair
+half
+hammer
+hamster
+hand
+happy
+harbor
+hard
+harsh
+harvest
+hat
+have
+hawk
+hazard
+head
+health
+heart
+heavy
+hedgehog
+height
+hello
+helmet
+help
+hen
+hero
+hidden
+high
+hill
+hint
+hip
+hire
+history
+hobby
+hockey
+hold
+hole
+holiday
+hollow
+home
+honey
+hood
+hope
+horn
+horror
+horse
+hospital
+host
+hotel
+hour
+hover
+hub
+huge
+human
+humble
+humor
+hundred
+hungry
+hunt
+hurdle
+hurry
+hurt
+husband
+hybrid
+ice
+icon
+idea
+identify
+idle
+ignore
+ill
+illegal
+illness
+image
+imitate
+immense
+immune
+impact
+impose
+improve
+impulse
+inch
+include
+income
+increase
+index
+indicate
+indoor
+industry
+infant
+inflict
+inform
+inhale
+inherit
+initial
+inject
+injury
+inmate
+inner
+innocent
+input
+inquiry
+insane
+insect
+inside
+inspire
+install
+intact
+interest
+into
+invest
+invite
+involve
+iron
+island
+isolate
+issue
+item
+ivory
+jacket
+jaguar
+jar
+jazz
+jealous
+jeans
+jelly
+jewel
+job
+join
+joke
+journey
+joy
+judge
+juice
+jump
+jungle
+junior
+junk
+just
+kangaroo
+keen
+keep
+ketchup
+key
+kick
+kid
+kidney
+kind
+kingdom
+kiss
+kit
+kitchen
+kite
+kitten
+kiwi
+knee
+knife
+knock
+know
+lab
+label
+labor
+ladder
+lady
+lake
+lamp
+language
+laptop
+large
+later
+latin
+laugh
+laundry
+lava
+law
+lawn
+lawsuit
+layer
+lazy
+leader
+leaf
+learn
+leave
+lecture
+left
+leg
+legal
+legend
+leisure
+lemon
+lend
+length
+lens
+leopard
+lesson
+letter
+level
+liar
+liberty
+library
+license
+life
+lift
+light
+like
+limb
+limit
+link
+lion
+liquid
+list
+little
+live
+lizard
+load
+loan
+lobster
+local
+lock
+logic
+lonely
+long
+loop
+lottery
+loud
+lounge
+love
+loyal
+lucky
+luggage
+lumber
+lunar
+lunch
+luxury
+lyrics
+machine
+mad
+magic
+magnet
+maid
+mail
+main
+major
+make
+mammal
+man
+manage
+mandate
+mango
+mansion
+manual
+maple
+marble
+march
+margin
+marine
+market
+marriage
+mask
+mass
+master
+match
+material
+math
+matrix
+matter
+maximum
+maze
+meadow
+mean
+measure
+meat
+mechanic
+medal
+media
+melody
+melt
+member
+memory
+mention
+menu
+mercy
+merge
+merit
+merry
+mesh
+message
+metal
+method
+middle
+midnight
+milk
+million
+mimic
+mind
+minimum
+minor
+minute
+miracle
+mirror
+misery
+miss
+mistake
+mix
+mixed
+mixture
+mobile
+model
+modify
+mom
+moment
+monitor
+monkey
+monster
+month
+moon
+moral
+more
+morning
+mosquito
+mother
+motion
+motor
+mountain
+mouse
+move
+movie
+much
+muffin
+mule
+multiply
+muscle
+museum
+mushroom
+music
+must
+mutual
+myself
+mystery
+myth
+naive
+name
+napkin
+narrow
+nasty
+nation
+nature
+near
+neck
+need
+negative
+neglect
+neither
+nephew
+nerve
+nest
+net
+network
+neutral
+never
+news
+next
+nice
+night
+noble
+noise
+nominee
+noodle
+normal
+north
+nose
+notable
+note
+nothing
+notice
+novel
+now
+nuclear
+number
+nurse
+nut
+oak
+obey
+object
+oblige
+obscure
+observe
+obtain
+obvious
+occur
+ocean
+october
+odor
+off
+offer
+office
+often
+oil
+okay
+old
+olive
+olympic
+omit
+once
+one
+onion
+online
+only
+open
+opera
+opinion
+oppose
+option
+orange
+orbit
+orchard
+order
+ordinary
+organ
+orient
+original
+orphan
+ostrich
+other
+outdoor
+outer
+output
+outside
+oval
+oven
+over
+own
+owner
+oxygen
+oyster
+ozone
+pact
+paddle
+page
+pair
+palace
+palm
+panda
+panel
+panic
+panther
+paper
+parade
+parent
+park
+parrot
+party
+pass
+patch
+path
+patient
+patrol
+pattern
+pause
+pave
+payment
+peace
+peanut
+pear
+peasant
+pelican
+pen
+penalty
+pencil
+people
+pepper
+perfect
+permit
+person
+pet
+phone
+photo
+phrase
+physical
+piano
+picnic
+picture
+piece
+pig
+pigeon
+pill
+pilot
+pink
+pioneer
+pipe
+pistol
+pitch
+pizza
+place
+planet
+plastic
+plate
+play
+please
+pledge
+pluck
+plug
+plunge
+poem
+poet
+point
+polar
+pole
+police
+pond
+pony
+pool
+popular
+portion
+position
+possible
+post
+potato
+pottery
+poverty
+powder
+power
+practice
+praise
+predict
+prefer
+prepare
+present
+pretty
+prevent
+price
+pride
+primary
+print
+priority
+prison
+private
+prize
+problem
+process
+produce
+profit
+program
+project
+promote
+proof
+property
+prosper
+protect
+proud
+provide
+public
+pudding
+pull
+pulp
+pulse
+pumpkin
+punch
+pupil
+puppy
+purchase
+purity
+purpose
+purse
+push
+put
+puzzle
+pyramid
+quality
+quantum
+quarter
+question
+quick
+quit
+quiz
+quote
+rabbit
+raccoon
+race
+rack
+radar
+radio
+rail
+rain
+raise
+rally
+ramp
+ranch
+random
+range
+rapid
+rare
+rate
+rather
+raven
+raw
+razor
+ready
+real
+reason
+rebel
+rebuild
+recall
+receive
+recipe
+record
+recycle
+reduce
+reflect
+reform
+refuse
+region
+regret
+regular
+reject
+relax
+release
+relief
+rely
+remain
+remember
+remind
+remove
+render
+renew
+rent
+reopen
+repair
+repeat
+replace
+report
+require
+rescue
+resemble
+resist
+resource
+response
+result
+retire
+retreat
+return
+reunion
+reveal
+review
+reward
+rhythm
+rib
+ribbon
+rice
+rich
+ride
+ridge
+rifle
+right
+rigid
+ring
+riot
+ripple
+risk
+ritual
+rival
+river
+road
+roast
+robot
+robust
+rocket
+romance
+roof
+rookie
+room
+rose
+rotate
+rough
+round
+route
+royal
+rubber
+rude
+rug
+rule
+run
+runway
+rural
+sad
+saddle
+sadness
+safe
+sail
+salad
+salmon
+salon
+salt
+salute
+same
+sample
+sand
+satisfy
+satoshi
+sauce
+sausage
+save
+say
+scale
+scan
+scare
+scatter
+scene
+scheme
+school
+science
+scissors
+scorpion
+scout
+scrap
+screen
+script
+scrub
+sea
+search
+season
+seat
+second
+secret
+section
+security
+seed
+seek
+segment
+select
+sell
+seminar
+senior
+sense
+sentence
+series
+service
+session
+settle
+setup
+seven
+shadow
+shaft
+shallow
+share
+shed
+shell
+sheriff
+shield
+shift
+shine
+ship
+shiver
+shock
+shoe
+shoot
+shop
+short
+shoulder
+shove
+shrimp
+shrug
+shuffle
+shy
+sibling
+sick
+side
+siege
+sight
+sign
+silent
+silk
+silly
+silver
+similar
+simple
+since
+sing
+siren
+sister
+situate
+six
+size
+skate
+sketch
+ski
+skill
+skin
+skirt
+skull
+slab
+slam
+sleep
+slender
+slice
+slide
+slight
+slim
+slogan
+slot
+slow
+slush
+small
+smart
+smile
+smoke
+smooth
+snack
+snake
+snap
+sniff
+snow
+soap
+soccer
+social
+sock
+soda
+soft
+solar
+soldier
+solid
+solution
+solve
+someone
+song
+soon
+sorry
+sort
+soul
+sound
+soup
+source
+south
+space
+spare
+spatial
+spawn
+speak
+special
+speed
+spell
+spend
+sphere
+spice
+spider
+spike
+spin
+spirit
+split
+spoil
+sponsor
+spoon
+sport
+spot
+spray
+spread
+spring
+spy
+square
+squeeze
+squirrel
+stable
+stadium
+staff
+stage
+stairs
+stamp
+stand
+start
+state
+stay
+steak
+steel
+stem
+step
+stereo
+stick
+still
+sting
+stock
+stomach
+stone
+stool
+story
+stove
+strategy
+street
+strike
+strong
+struggle
+student
+stuff
+stumble
+style
+subject
+submit
+subway
+success
+such
+sudden
+suffer
+sugar
+suggest
+suit
+summer
+sun
+sunny
+sunset
+super
+supply
+supreme
+sure
+surface
+surge
+surprise
+surround
+survey
+suspect
+sustain
+swallow
+swamp
+swap
+swarm
+swear
+sweet
+swift
+swim
+swing
+switch
+sword
+symbol
+symptom
+syrup
+system
+table
+tackle
+tag
+tail
+talent
+talk
+tank
+tape
+target
+task
+taste
+tattoo
+taxi
+teach
+team
+tell
+ten
+tenant
+tennis
+tent
+term
+test
+text
+thank
+that
+theme
+then
+theory
+there
+they
+thing
+this
+thought
+three
+thrive
+throw
+thumb
+thunder
+ticket
+tide
+tiger
+tilt
+timber
+time
+tiny
+tip
+tired
+tissue
+title
+toast
+tobacco
+today
+toddler
+toe
+together
+toilet
+token
+tomato
+tomorrow
+tone
+tongue
+tonight
+tool
+tooth
+top
+topic
+topple
+torch
+tornado
+tortoise
+toss
+total
+tourist
+toward
+tower
+town
+toy
+track
+trade
+traffic
+tragic
+train
+transfer
+trap
+trash
+travel
+tray
+treat
+tree
+trend
+trial
+tribe
+trick
+trigger
+trim
+trip
+trophy
+trouble
+truck
+true
+truly
+trumpet
+trust
+truth
+try
+tube
+tuition
+tumble
+tuna
+tunnel
+turkey
+turn
+turtle
+twelve
+twenty
+twice
+twin
+twist
+two
+type
+typical
+ugly
+umbrella
+unable
+unaware
+uncle
+uncover
+under
+undo
+unfair
+unfold
+unhappy
+uniform
+unique
+unit
+universe
+unknown
+unlock
+until
+unusual
+unveil
+update
+upgrade
+uphold
+upon
+upper
+upset
+urban
+urge
+usage
+use
+used
+useful
+useless
+usual
+utility
+vacant
+vacuum
+vague
+valid
+valley
+valve
+van
+vanish
+vapor
+various
+vast
+vault
+vehicle
+velvet
+vendor
+venture
+venue
+verb
+verify
+version
+very
+vessel
+veteran
+viable
+vibrant
+vicious
+victory
+video
+view
+village
+vintage
+violin
+virtual
+virus
+visa
+visit
+visual
+vital
+vivid
+vocal
+voice
+void
+volcano
+volume
+vote
+voyage
+wage
+wagon
+wait
+walk
+wall
+walnut
+want
+warfare
+warm
+warrior
+wash
+wasp
+waste
+water
+wave
+way
+wealth
+weapon
+wear
+weasel
+weather
+web
+wedding
+weekend
+weird
+welcome
+west
+wet
+whale
+what
+wheat
+wheel
+when
+where
+whip
+whisper
+wide
+width
+wife
+wild
+will
+win
+window
+wine
+wing
+wink
+winner
+winter
+wire
+wisdom
+wise
+wish
+witness
+wolf
+woman
+wonder
+wood
+wool
+word
+work
+world
+worry
+worth
+wrap
+wreck
+wrestle
+wrist
+write
+wrong
+yard
+year
+yellow
+you
+young
+youth
+zebra
+zero
+zone
+zoo`.split(`
+`));function Nn(e,t){let n,o;try{let s=+t,a=Yr(e,z.__wbindgen_malloc,z.__wbindgen_realloc),l=Nt,u=z.protocol(a,l,s);var r=u[0],i=u[1];if(u[3])throw r=0,i=0,Xr(u[2]);return n=r,o=i,Ln(r,i)}finally{z.__wbindgen_free(n,o,1)}}function Hr(){return{__proto__:null,"./received_bg.js":{__proto__:null,__wbg_getRandomValues_5d8c030b527203a6:function(){return Pr(function(t,n){globalThis.crypto.getRandomValues(Vr(t,n))},arguments)},__wbindgen_generic_0000000000000001:function(t,n){return Ln(t,n)},__wbindgen_init_externref_table:function(){let t=z.__wbindgen_externrefs;t.set(0,void 0),t.set(1024,void 0),t.set(1025,null),t.set(1026,!0),t.set(1027,!1)}}}}function Zr(e){let t=z.__externref_table_alloc();return z.__wbindgen_externrefs.set(t,e),t}function Vr(e,t){return e=e>>>0,Ie().subarray(e/1,e/1+t)}function Ln(e,t){return e=e>>>0,Gr(Ie().subarray(e,e+t))}var Se=null;function Ie(){return(Se===null||Se.byteLength===0)&&(Se=new Uint8Array(z.memory.buffer)),Se}function Pr(e,t){try{return e.apply(this,t)}catch(n){let o=Zr(n);z.__wbindgen_exn_store(o)}}function Yr(e,t,n){if(n===void 0){let a=je.encode(e),l=t(a.length,1)>>>0;return Ie().subarray(l,l+a.length).set(a),Nt=a.length,l}let o=e.length,r=t(o,1)>>>0,i=Ie(),s=0;for(;s<o;s++){let a=e.charCodeAt(s);if(a>127)break;i[r+s]=a}if(s!==o){s!==0&&(e=e.slice(s)),r=n(r,o,o=s+e.length*3,1)>>>0;let a=Ie().subarray(r+s,r+o),l=je.encodeInto(e,a);s+=l.written,r=n(r,o,s,1)>>>0}return Nt=s,r}function Xr(e){let t=z.__wbindgen_externrefs.get(e);return z.__externref_table_dealloc(e),t}var rt=new TextDecoder("utf-8",{ignoreBOM:!0});rt.decode();var Wr=2146435072,Ct=0;function Gr(e){return Ct+=e.length,Ct>=Wr&&(rt=new TextDecoder("utf-8",{ignoreBOM:!0}),rt.decode(),Ct=e.length),rt.decode(e)}var je=new TextEncoder;"encodeInto"in je||(je.encodeInto=function(e,t){let n=je.encode(e);return t.set(n),{read:e.length,written:n.length}});var Nt=0,Kr,Jr,z;function Qr(e,t){return Jr=e,z=e.exports,Kr=t,Se=null,z.__wbindgen_start(),z}async function eo(e,t){if(typeof Response=="function"&&e instanceof Response){if(!e.ok)throw new Error(`failed to fetch Wasm: ${e.status} ${e.statusText} fetching '${e.url}'`);if(typeof WebAssembly.instantiateStreaming=="function")try{return await WebAssembly.instantiateStreaming(e,t)}catch(r){if(n(e.type)&&e.headers.get("Content-Type")!=="application/wasm")console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n",r);else throw r}let o=await e.arrayBuffer();return await WebAssembly.instantiate(o,t)}else{let o=await WebAssembly.instantiate(e,t);return o instanceof WebAssembly.Instance?{instance:o,module:e}:o}function n(o){switch(o){case"basic":case"cors":case"default":return!0}return!1}}var Ae;async function Fn(e){return z!==void 0?z:(Ae===void 0&&(Ae=to(e),Ae.catch(()=>{Ae=void 0})),Ae)}async function to(e){e!==void 0&&(Object.getPrototypeOf(e)===Object.prototype?{module_or_path:e}=e:console.warn("using deprecated parameters for the initialization function; pass a single object instead")),e===void 0&&(e=new URL("received_bg.wasm",import.meta.url));let t=Hr();(typeof e=="string"||typeof Request=="function"&&e instanceof Request||typeof URL=="function"&&e instanceof URL)&&(e=fetch(e));let{instance:n,module:o}=await eo(await e,t);return Qr(n,o)}var pe=e=>new TextEncoder().encode(e),$n=e=>crypto.getRandomValues(new Uint8Array(e)),Me=e=>{let t="";for(let n=0;n<e.length;n+=8192)t+=String.fromCharCode(...e.subarray(n,n+8192));return btoa(t)},no=e=>Uint8Array.from(atob(e),t=>t.charCodeAt(0)),Lt=async e=>new Uint8Array(await crypto.subtle.digest("SHA-256",pe(e))),Dn=e=>Fn({module_or_path:e}),ot=e=>JSON.parse(Nn(e==="generate"?e:JSON.stringify(e),Date.now()));function Un(){return Array.from(crypto.getRandomValues(new Uint16Array(16)),e=>qt[e&2047]).join(" ")}async function Ft(e,t){let n=t.trim().toLowerCase().split(/\s+/);if(n.length!==16||!n.every(c=>qt.includes(c)))throw Error("Enter the 16 words in their original order.");let o=await crypto.subtle.importKey("raw",pe(n.join(" ")),"HKDF",!1,["deriveBits"]),r=async c=>new Uint8Array(await crypto.subtle.deriveBits({name:"HKDF",salt:pe("Received-v1|"+e),info:pe(c),hash:"SHA-256"},o,256)),i=await r("login"),s=await crypto.subtle.importKey("raw",await r("vault"),"AES-GCM",!1,["encrypt","decrypt"]),a=Me($n(32)),l=Me(await Lt(a)),u=c=>pe("Received-v1|"+e+"|"+c);return{token:a,tokenHash:l,pub:Me(Mt.getPublicKey(i)),proof:c=>Me(Mt.sign(pe(["Received-v1",e,c,l].join("|")),i)),forget:()=>i.fill(0),seal:async(c,d)=>{let p=$n(12),v=await crypto.subtle.encrypt({name:"AES-GCM",iv:p,additionalData:u(d)},s,pe(JSON.stringify(c))),k=new Uint8Array(12+v.byteLength);return k.set(p),k.set(new Uint8Array(v),12),Me(k)},open:async(c,d)=>{let p=no(c),v=await crypto.subtle.decrypt({name:"AES-GCM",iv:p.slice(0,12),additionalData:u(d)},s,p.slice(12));return JSON.parse(new TextDecoder().decode(v))}}}var w=e=>document.querySelector(e),Ce=w("#root"),ue=w("dialog"),L=e=>P[e]||"",K=e=>String(e).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"),Hn="https://github.com/kcorp404/libsignal/tree/codex/received/received",Zn='<div class="brand"><img src="/mark.svg" width="39" height="39" alt="">Received</div>',Vn=Dn("/pkg/received_bg.wasm"),W="",oe,F,de=0,Y="",it,ge="",se=!1,st=new Set,zn;function Ne(e){clearTimeout(zn),w("#toast").textContent=e,zn=setTimeout(()=>w("#toast").textContent="",4400)}function at(e,t){ue.innerHTML="<header><h2>"+e+'</h2><button class="round" aria-label="Close" id="close">'+L("x")+"</button></header>"+t,w("#close").onclick=()=>ue.close(),ue.showModal()}function Pn(){at("How Received works",`<article>
+ <h3>Share your username</h3><p>Anyone who knows your exact username can start a chat. No email, phone number or address book is required.</p>
+ <h3>Keep all 16 words private</h3><p>Your browser generates your key. It unlocks your account and message history. There is no reset. Anyone with your username and key can sign in as you.</p>
+ <h3>One active tab</h3><p>Refreshing locks your inbox. Signing in elsewhere ends the earlier session. Sessions expire after 12 hours.</p>
+ <h3>What the server sees</h3><p>The server stores public keys, usernames, an encrypted backup and queued ciphertext. It can see traffic metadata including IP addresses, who messages whom and when. Your browser encrypts messages using libsignal. Compare fingerprints with contacts on another channel.</p>
+ <h3>Experimental service</h3><p>This independent build has not been audited. It supports 24 chats and keeps up to 100 recent messages per chat, trimming older history as space runs out. At 24 chats, messages from new contacts are dropped. Trial hosting ends March 12, 2027 or when the credits run out, whichever comes first. Data may be lost. Avoid sensitive conversations.</p>
+ <a href="${Hn}" target="_blank" rel="noopener">Source code</a> \xB7 <a href="/credits.txt" target="_blank">Licenses</a></article>`)}async function we(e,t={},n=W,o=oe){let r=await fetch("/api/"+e,{method:"POST",headers:{"Content-Type":"application/json",...o?{Authorization:"Bearer "+o.token}:{}},body:JSON.stringify({...t,user:n})}),i=await r.json().catch(()=>({error:"Service is unavailable. Please retry."}));if(!r.ok)throw r.status===401&&oe&&oe===o&&ro(),Error(i.error||"Please retry.");return i}function ro(){ue.open&&ue.close(),F=oe=it=null,Y=ge="",st.clear(),de=0,lt(!0)}function Yn(e){let t=e?.message||"Unable to complete that action.",n=ue.open?w("dialog .error"):w(".error");n?n.textContent=t:Ne(t)}function Le(e,t){e.onsubmit=async n=>{n.preventDefault();let o=e.querySelector("button[type=submit]");if(o.disabled)return;let r=[...document.querySelectorAll("#back,#switch")];r.forEach(i=>i.disabled=!0),o.disabled=!0,e.querySelector(".error")?.replaceChildren();try{await t()}catch(i){Yn(i)}finally{o.disabled=!1,r.forEach(i=>i.disabled=!1)}}}function oo(){let e="";for(let t=0;t<72;t++){let n=t/71;e+='<path d="M-30 '+(195-110*n)+" C120 "+(180+170*n)+" 200 "+(10+440*n)+" 335 "+(130+115*n)+" S535 "+(240-300*n)+" 665 "+(35+80*n)+'" opacity="'+(.32+.55*n)+'"/>'}return'<svg class="waves" aria-hidden="true" viewBox="0 0 600 340" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.1">'+e+"</svg>"}var Xn=(e,t="")=>`<label for="${e}">Username</label><div class="field"><span>@</span><input id="${e}" required value="${K(t)}" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[A-Za-z][A-Za-z0-9_]{2,23}" maxlength="24" title="3 to 24 letters, numbers or underscores, starting with a letter" placeholder="yourname"></div>`,ct=e=>`<p class="error" role="alert"></p><button type="submit" class="primary">${e}${L("arrow-right")}</button>`;function lt(e=!1){ge="",Ce.className="welcome",Ce.innerHTML=`<nav>${Zn}<button id="help">${L("circle-help")} How it works</button></nav>
+ <section class="landing"><div class="poster"><div class="eyebrow">${L("radio")} PRIVATE MESSENGER</div><h1>Signal<br><em>received.</em></h1><p>Encrypted conversations with just a username.</p>${oo()}</div>
+ <div class="account"><div class="box">
+ <h2>${e?"Welcome back":"Create your account"}</h2>
+ <p>${e?"Enter your username and private key.":"No phone number or email needed."}</p>
+ <form>${Xn("user",W)}
+ ${e?'<label for="secret">16-word key</label><textarea id="secret" rows="4" required spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Enter your words in order"></textarea>':`<small>3\u201324 characters. Letters, numbers and underscores.</small>
+ <div class="keytip">${L("key-round")}<div><b>One key, 16 words</b><p>You\u2019ll need it to sign in. If you lose it, you lose your account.</p></div></div>`}
+ ${ct(e?"Sign in":"Generate my key")}</form>
+ <div class="switch">${e?"New to Received?":"Already have a key?"} <button id="switch">${e?"Create an account":"Sign in"}</button></div>
+ </div></div></section>
+ <footer><span>${L("lock-keyhole")} End-to-end encrypted</span><span>Experimental \xB7 <a href="${Hn}" target="_blank" rel="noopener">${L("code-xml")} Source code</a></span></footer>`,w("#help").onclick=Pn,w("#switch").onclick=()=>{W=w("#user").value,lt(!e)},Le(w("form"),async()=>{if(W=w("#user").value.toLowerCase(),!e)return ge=Un(),io();let t=w("#secret").value,n=await Ft(W,t);await Vn;let{challenge:o}=await we("challenge"),r=await we("login",{sig:n.proof(o),tokenHash:n.tokenHash});n.forget(),F=await n.open(r.vault,r.version),de=r.version,oe=n,Wn()})}function io(){w(".landing").classList.add("saving"),w(".box").innerHTML=`<button id="back">${L("arrow-left")} @${K(W)}</button>
+ <h2>Save your key</h2><p>Write these words down in order or use a password manager. There\u2019s no reset.</p>
+ <ol>${ge.split(" ").map(e=>"<li>"+e+"</li>").join("")}</ol>
+ <button id="copy">${L("copy")} Copy all 16 words</button>
+ <form><label class="confirm"><input type="checkbox" required>I\u2019ve saved my key somewhere safe.</label>${ct("Create account")}</form>`,w("#back").onclick=()=>lt(),w("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(ge),Ne("Copied. Keep your clipboard private.")}catch{Ne("Select the words and copy them manually.")}},Le(w("form"),async()=>{await Vn;let e=await Ft(W,ge),{keys:t,bundle:n}=ot("generate"),o={keys:t,bundle:n,chats:{}},r=await e.seal(o,0);await we("register",{vault:r,pub:e.pub,bundle:n,tokenHash:e.tokenHash}),e.forget(),oe=e,F=o,de=0,ge="",Wn()})}var $t=e=>'<span class="avatar">'+K(e[0].toUpperCase())+"</span>";function Wn(){Ce.className="inbox",Ce.innerHTML=`<aside><header>${Zn}<button id="new" class="round" aria-label="New chat" title="New chat">${L("plus")}</button></header>
+ <div id="list"></div><div class="profile">${$t(W)}<div><b>@${K(W)}</b><small id="status">Connecting\u2026</small></div><button id="help" class="round" aria-label="How it works">${L("circle-help")}</button><button id="logout" class="round" title="Sign out" aria-label="Sign out">${L("log-out")}</button></div></aside><section id="thread"></section>`,w("#help").onclick=Pn,w("#new").onclick=Dt,w("#logout").onclick=async()=>{try{await we("logout")}catch{}finally{location.reload()}},Fe(),Kn(),Ht()}function Fe(){let e=Object.entries(F.chats).sort((t,n)=>n[1].time-t[1].time);w("#list").innerHTML=e.map(([t,n])=>`<button data-user="${K(t)}" class="contact ${Y===t?"selected":""}">${$t(t)}<span><b>@${K(t)}</b><small>${K(n.messages.at(-1)?.body||"No messages")}</small></span>${st.has(t)?"<i></i>":""}</button>`).join("")||'<p>No conversations yet.</p><button class="start">Start a chat</button>',document.querySelectorAll("[data-user]").forEach(t=>t.onclick=()=>qe(t.dataset.user)),w("#list .start")&&(w("#list .start").onclick=Dt)}function qe(e,t){Y=e,it=t,st.delete(e),Fe(),Kn()}function Dt(){at("New chat",`<form>${Xn("peer")}${ct("Open chat")}</form>`),w("#peer").focus(),Le(w("dialog form"),async()=>{let e=w("#peer").value.toLowerCase(),{bundle:t}=await we("lookup",{peer:e});Gn(me(F,e),t.id),ue.close(),qe(e,t)})}function me(e,t){return Object.hasOwn(e.chats,t)?e.chats[t]:void 0}function Gn(e,t){if(e&&e.id!==t)throw Error("Contact key changed. Messaging blocked.")}function Kn(){if(Ce.classList.toggle("reading",!!Y),!Y){w("#thread").innerHTML=`<div class="empty"><img src="/mark.svg" width="80" alt=""><h2>Signal received.</h2><p>Share <b>@${K(W)}</b> or start a chat with a username.</p><button class="primary start">${L("message-circle-plus")} New chat</button></div>`,w("#thread .start").onclick=Dt;return}w("#thread").innerHTML=`<header><button id="return" class="round" aria-label="Back">${L("arrow-left")}</button>${$t(Y)}<b>@${K(Y)}</b><button id="verify" title="Compare fingerprints" aria-label="Compare fingerprints" class="round">${L("shield-check")}</button><button id="remove" class="round" title="Remove chat" aria-label="Remove chat">${L("trash-2")}</button></header>
+ <div id="messages"></div><form id="composer"><input aria-label="Message" required autocomplete="off" maxlength="1200" placeholder="Write a message\u2026" id="body"><button class="round" type="submit" aria-label="Send">${L("send")}</button></form>`,w("#return").onclick=()=>qe(""),w("#verify").onclick=so,w("#remove").onclick=()=>{let e=Y;if(!me(F,e))return qe("");at("Remove chat?",`<article><p>Erase your history and saved fingerprint for @${K(e)}. Their copy stays on their account. Messages already in transit may be lost. Compare fingerprints again if you reconnect.</p></article><form>${ct("Remove from my inbox")}</form>`),Le(w("dialog form"),async()=>{if(se)throw Error("Syncing. Try again in a moment.");se=!0;try{let t=structuredClone(F);delete t.chats[e],await zt(t,"save",{ack:[]}),ue.close(),qe("")}finally{se=!1}})},Ut(),Le(w("#composer"),co),w("#body").focus()}function Ut(){if(!Y)return;let e=w("#messages"),t=me(F,Y),n=e.scrollHeight-e.scrollTop-e.clientHeight<70;e.innerHTML="<small>"+L("lock-keyhole")+" End-to-end encrypted</small>"+(t?.messages||[]).map(o=>`<div class="bubble ${o.mine?"mine":""}">${K(o.body)}<time>${new Date(o.time).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}</time></div>`).join(""),n&&(e.scrollTop=e.scrollHeight)}async function so(){let e=Y,t=me(F,e)||it,n=[W+":"+F.bundle.id,e+":"+t.id].sort().join("|"),o=Array.from(await Lt(n),r=>r.toString(16).padStart(2,"0")).join("").match(/.{4}/g).join(" ");at("Compare fingerprints",`<article><p>Check these groups with @${K(e)} in person or on a separate trusted channel. If any differ, stop chatting.</p><code>${o}</code><p>Both of you should see the same fingerprint.</p></article>`)}function Jn(e,t,n,o,r,i,s){let a=me(e,t)??(e.chats[t]={id:n,messages:[]});a.session=o,a.time=i,a.messages.push({body:r,time:i,mine:s}),a.messages=a.messages.slice(-100)}function ao(e){let t=r=>new TextEncoder().encode(JSON.stringify(r)).length,n=t(e);if(n<=438e3)return;let o=Object.values(e.chats).flatMap(r=>r.messages.map(i=>[r,i])).sort((r,i)=>r[1].time-i[1].time);for(let[r,i]of o){if(n<=438e3)break;r.messages.length<=1||(r.messages.splice(r.messages.indexOf(i),1),n-=t(i)+1)}if(n>449900)throw Error("Encrypted storage is full. Remove an older chat.")}async function zt(e,t,n){ao(e);let o=await we(t,{...n,vault:await oe.seal(e,de+1),version:de});F=e,de=o.version,Fe(),Ut()}async function co(){if(se){Ne("Syncing. Try again in a moment.");return}let e=w("#body"),t=e.value.trim(),n=Y;if(t){se=!0;try{let o=me(F,n);if(!o&&Object.keys(F.chats).length>=24)throw Error("Remove a chat to open a new one. The limit is 24.");let r=o?{id:o.id}:it,{session:i,cipher:s,kind:a}=ot({me:W,peer:n,keys:F.keys,bundle:r,body:t,session:o?.session}),l=structuredClone(F);Jn(l,n,r.id,i,t,Date.now(),!0),await zt(l,"send",{peer:n,kind:a,cipher:s}),e.value.trim()===t&&(e.value=""),n===Y&&(w("#messages").scrollTop=w("#messages").scrollHeight,e.focus())}finally{se=!1}}}async function Ht(){if(!(!oe||se||document.hidden)){se=!0;try{let e=await we("poll",{version:de});if(e.vault&&(F=await oe.open(e.vault,e.version),de=e.version,Fe(),Ut()),e.queue.length){let t=structuredClone(F),n=[],o=0;for(let r of e.queue)try{let i=r.from,s=me(t,i);Gn(s,r.identity);let{session:a,body:l}=ot({me:W,peer:i,keys:t.keys,bundle:{id:r.identity},session:s?.session,kind:r.kind,cipher:r.cipher});if(!s&&Object.keys(t.chats).length>=24){o++;continue}Jn(t,i,r.identity,a,l,r.time,!1),n.push(i)}catch{o++}await zt(t,"save",{ack:e.queue.map(r=>r.id)}),n.forEach(r=>{r!==Y&&st.add(r)}),Fe(),o&&Ne("Dropped "+o+" message(s) due to failed verification or the 24-chat limit.")}w("#status").textContent="Connected"}catch(e){w("#status")&&(w("#status").textContent="Sync paused"),(!oe||e.message.includes("storage"))&&Yn(e)}finally{se=!1}}}setInterval(Ht,5e3);document.addEventListener("visibilitychange",Ht);window.addEventListener("pageshow",e=>{e.persisted&&location.reload()});lt();
+/*! Bundled license information:
+
+@noble/curves/utils.js:
+@noble/curves/abstract/modular.js:
+@noble/curves/abstract/curve.js:
+@noble/curves/abstract/edwards.js:
+@noble/curves/ed25519.js:
+  (*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
+*/
